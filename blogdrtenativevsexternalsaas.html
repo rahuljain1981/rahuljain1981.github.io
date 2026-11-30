@@ -1,0 +1,253 @@
+---
+layout: default
+pagename: blogdrtenativevsexternalsaas.html
+title: DRTE vs. External SaaS Document Tools for Salesforce- Native vs. Connected | CodeyLabs
+description: Compare 100% Salesforce-native DRTE against external cloud document and e-signature tools across architecture, data residency, multi-format exports, audit trails, and TCO.
+ogtitle: DRTE vs. External SaaS Document Tools for Salesforce- Native vs. Connected | CodeyLabs
+ogdescription: Compare 100% Salesforce-native DRTE against external cloud document and e-signature tools across architecture, data residency, multi-format exports, audit trails, and TCO.
+ogimage: https://www.codeylabs.com/assets/img/Blogs/drte-native-vs-external-saas.png
+canonical: https://www.codeylabs.com/blogdrtenativevsexternalsaas.html
+keywords: DRTE vs external SaaS, Salesforce native document generation, native Salesforce e-signature, SOW generation Salesforce, data residency Salesforce, connected app document tools, CodeyLabs
+---
+
+<style id="cl-blog-post-styles">
+/* Self-contained styles for CodeyLabs blog posts (uses variables, header, footer and .cl-btn from base styles.css) */
+[hidden]{display:none!important}
+.cl-arrow{display:inline-block;margin-left:6px;transition:transform .2s}
+.cl-btn:hover .cl-arrow,a:hover>.cl-arrow{transform:translateX(4px)}
+.cl-section--tight{padding:56px 0}
+.cl-phero{padding:56px 0 52px;text-align:center;background:radial-gradient(800px 360px at 85% -25%,rgba(255,206,49,.38),transparent 60%),radial-gradient(640px 320px at 0% 0%,rgba(13,157,218,.16),transparent 60%),linear-gradient(180deg,#fff 0%,var(--cl-soft) 100%);border-bottom:1px solid var(--cl-line)}
+.cl-crumb{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--cl-muted);margin-bottom:22px}
+.cl-crumb a{color:var(--cl-blue-d)!important}
+.cl-crumb a:hover{text-decoration:underline!important}
+.cl-crumb span[aria-hidden]{opacity:.5}
+.cl-phero h1{font-size:clamp(28px,4.2vw,48px);line-height:1.12;letter-spacing:-.025em;font-weight:800;color:var(--cl-ink);margin:0 auto 22px;max-width:900px}
+.cl-phero__sub{font-size:clamp(17px,2vw,20px);color:var(--cl-muted);max-width:760px;margin:-6px auto 22px}
+.cl-meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px}
+.cl-tag{font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--cl-soft);color:var(--cl-text);border:1px solid var(--cl-line)}
+.cl-tag--quotex{background:var(--cl-yellow-l);color:#7a5a00;border-color:#FFE7A1}
+.cl-tag--industry{background:rgba(13,157,218,.1);color:var(--cl-blue-d);border-color:rgba(13,157,218,.25)}
+.cl-tag--auto{background:#EEF1FF;color:#3b4bd1;border-color:#D7DCFF}
+.cl-read{font-size:14px;color:var(--cl-muted);font-weight:500}
+
+.cl-cover{max-width:960px;margin:-1px auto 0;padding:0 24px}
+.cl-cover img{display:block;width:100%;height:auto;max-height:480px;object-fit:cover;border-radius:24px;box-shadow:var(--cl-shadow-lg);border:6px solid #fff;margin-top:40px}
+
+.cl-article{max-width:760px;margin:0 auto;font-size:18.5px;line-height:1.85;color:var(--cl-text)}
+.cl-article p{margin:0 0 24px}
+.cl-article > p:first-child{font-size:21px;line-height:1.7;color:var(--cl-ink);font-weight:500}
+.cl-article strong,.cl-article b{color:var(--cl-ink)}
+.cl-article a{color:var(--cl-blue-d);text-decoration:underline}
+.cl-article h2{font-size:clamp(24px,3vw,32px);line-height:1.25;letter-spacing:-.015em;font-weight:800;color:var(--cl-ink);margin:52px 0 18px;padding-top:6px}
+.cl-article ul{list-style:none;margin:0 0 26px;padding:0}
+.cl-article ul li{position:relative;padding-left:32px;margin-bottom:14px}
+.cl-article ul li::before{content:"";position:absolute;left:0;top:8px;width:18px;height:18px;border-radius:50%;background:var(--cl-yellow-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1220' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat}
+.cl-callout{margin:36px 0;padding:26px 30px;background:var(--cl-yellow-l);border-left:5px solid var(--cl-yellow);border-radius:0 18px 18px 0}
+.cl-callout p{margin:0;font-size:20px;line-height:1.6;font-weight:600;color:var(--cl-ink)}
+
+/* video frames: fixed 16:9 box, independent of any grid */
+.cl-vframe{position:relative!important;display:block!important;width:100%!important;height:0!important;padding:0 0 56.25% 0!important;margin:36px 0!important;border:0!important;border-radius:20px!important;overflow:hidden!important;background:#000!important;box-shadow:var(--cl-shadow-lg)!important}
+.cl-vframe iframe{position:absolute!important;top:0!important;left:0!important;width:100%!important;height:100%!important;border:0!important;display:block!important;visibility:visible!important;opacity:1!important}
+
+.cl-author{max-width:760px;margin:56px auto 0;display:flex;gap:20px;align-items:center;background:var(--cl-soft);border:1px solid var(--cl-line);border-radius:22px;padding:26px 30px}
+.cl-author__ic{flex:none;width:56px;height:56px;border-radius:50%;background:var(--cl-yellow);display:grid;place-items:center;color:var(--cl-ink)}
+.cl-author__ic svg{width:26px;height:26px}
+.cl-author p{margin:0;font-size:16px;line-height:1.6}
+.cl-author p:first-child{font-weight:800;color:var(--cl-ink);font-size:17px;margin-bottom:4px}
+.cl-author a{color:var(--cl-blue-d);font-weight:600;text-decoration:underline}
+.cl-share{max-width:760px;margin:22px auto 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cl-share span{font-weight:700;color:var(--cl-ink)}
+.cl-share a{font-size:14px;font-weight:600;color:var(--cl-text);background:#fff;border:1.5px solid var(--cl-line);border-radius:999px;padding:8px 16px;transition:border-color .2s,color .2s}
+.cl-share a:hover{border-color:var(--cl-ink);color:var(--cl-ink)}
+
+.cl-head--center{text-align:center}
+.cl-bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cl-bcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--cl-line);border-radius:22px;padding:26px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.cl-bcard:hover{transform:translateY(-5px);box-shadow:var(--cl-shadow-md)}
+.cl-bcard .cl-meta{justify-content:flex-start;margin-bottom:12px}
+.cl-bcard h3{font-size:19px;line-height:1.3;font-weight:800;letter-spacing:-.01em;margin:0 0 10px}
+.cl-bcard h3 a{color:var(--cl-ink)}
+.cl-bcard h3 a:hover{color:var(--cl-blue-d)}
+.cl-bcard p{flex:1;margin:0 0 16px;font-size:15.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cl-readmore{font-weight:700;color:var(--cl-blue-d)!important;align-self:flex-start}
+
+.cl-pcta{display:flex;align-items:center;justify-content:space-between;gap:32px;border-radius:32px;padding:46px 52px;background:linear-gradient(135deg,var(--cl-yellow),#FFE07A)}
+.cl-pcta h2{font-size:clamp(24px,3vw,34px);font-weight:800;color:var(--cl-ink);margin:0 0 6px;letter-spacing:-.015em}
+.cl-pcta p{margin:0;color:var(--cl-ink);max-width:560px}
+.cl-pcta__actions{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:960px){.cl-bgrid{grid-template-columns:1fr}.cl-pcta{flex-direction:column;align-items:flex-start;padding:34px 26px}}
+@media (max-width:600px){
+  .cl-article{font-size:17.5px}.cl-article > p:first-child{font-size:19px}
+  .cl-callout{padding:20px 20px}.cl-callout p{font-size:18px}
+  .cl-author{flex-direction:column;align-items:flex-start;padding:22px}
+  .cl-cover{padding:0 16px}.cl-cover img{border-width:4px;margin-top:28px}
+}
+@media (prefers-reduced-motion:reduce){.cl-bcard{transition:none}}
+.cl-reveal{opacity:1;transform:none}
+/* comparison table */
+.cl-table-wrap{overflow-x:auto;margin:30px 0 36px;border:1px solid var(--cl-line);border-radius:18px;background:#fff}
+.cl-table{width:100%;min-width:640px;border-collapse:collapse;font-size:15.5px;line-height:1.55}
+.cl-table th,.cl-table td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--cl-line)}
+.cl-table thead th{background:var(--cl-soft);color:var(--cl-ink);font-weight:800;font-size:15px}
+.cl-table tbody th{color:var(--cl-ink);font-weight:700;width:22%}
+.cl-table tbody tr:last-child th,.cl-table tbody tr:last-child td{border-bottom:0}
+.cl-table td:nth-child(2){background:rgba(255,206,49,.12)}
+.cl-note{font-size:15px!important;line-height:1.65!important;color:var(--cl-muted)!important;font-weight:400!important}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "100% Salesforce-Native DRTE vs. External SaaS Document & E-Signature Tools",
+      "description": "Compare 100% Salesforce-native DRTE against external cloud document and e-signature tools across architecture, data residency, multi-format exports, audit trails, and TCO.",
+      "image": "https://www.codeylabs.com/assets/img/Blogs/drte-native-vs-external-saas.png",
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "mainEntityOfPage": "https://www.codeylabs.com/blogdrtenativevsexternalsaas.html",
+      "author": { "@type": "Person", "name": "Rahul Jain" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "CodeyLabs",
+        "url": "https://www.codeylabs.com",
+        "logo": { "@type": "ImageObject", "url": "https://www.codeylabs.com/assets/img/codeylabs_logo.svg" },
+        "sameAs": [
+          "https://www.linkedin.com/company/codeylabs",
+          "https://www.youtube.com/@CodeyLabs"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the main difference between a 100% Salesforce-native document tool and an external SaaS document tool?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A 100% Salesforce-native tool like DRTE runs authoring, rendering, and e-signatures inside Salesforce and Experience Cloud without external servers or Connected Apps, whereas external SaaS tools host templates, files, and signing workflows outside Salesforce and sync data across APIs." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<section class="cl-phero" aria-labelledby="pTitle">
+  <div class="cl-container">
+    <nav class="cl-crumb" aria-label="Breadcrumb"><a href="/blogs.html">Blogs</a><span aria-hidden="true">/</span><span>DRTE</span></nav>
+    <h1 id="pTitle">DRTE vs. External SaaS Document Tools: Native vs. Connected on Salesforce</h1>
+    
+    <div class="cl-meta"><span class="cl-tag cl-tag--quotex">DRTE</span><span class="cl-tag cl-tag--auto">Salesforce Native</span><span class="cl-read">6 min read</span></div>
+  </div>
+</section>
+
+<section class="cl-section" aria-label="Article">
+  <div class="cl-container">
+    <article class="cl-article">
+      <p>Generating proposals, Statements of Work, contracts, and compliance documents inside Salesforce looks straightforward on the surface--until you examine where the work actually runs. Many document generation and e-signature tools connect to Salesforce via an integration package while hosting templates, document assembly, and signing on external cloud servers.</p>
+      <p><strong>DRTE (Dynamic Rich Text Editor)</strong> and <strong>external SaaS document &amp; e-signature tools</strong> represent two distinct architectural models for Salesforce teams. This guide compares both approaches across data residency, template authoring, output formats, e-signatures, automation, and total cost of ownership.</p>
+      <aside class="cl-callout"><p>Full disclosure: DRTE is built by CodeyLabs, so we have a clear point of view. This comparison focuses on architectural trade-offs and practical evaluation criteria so you can choose what fits your org.</p></aside>
+
+      <h2>Why Architecture Matters in Salesforce Document Workflows</h2>
+      <p>When document creation and signing span two systems, every step adds coordination and governance overhead. Teams must account for where sensitive deal terms live, how fields stay synchronized, and what happens during security or compliance reviews.</p>
+      <ul>
+        <li><strong>Data residency and compliance.</strong> Proposals, pricing schedules, and signer details often contain sensitive commercial or personal data that security teams prefer to keep inside Salesforce.</li>
+        <li><strong>Sync and integration maintenance.</strong> External connectors rely on OAuth tokens, field mappings, and sync jobs that can experience latency or break when Salesforce schemas evolve.</li>
+        <li><strong>Template and tool sprawl.</strong> Maintaining templates in an external editor separate from Salesforce records and Flows adds another system for admins to manage.</li>
+        <li><strong>Post-signature automation.</strong> Updating records, launching approvals, or triggering downstream workflows works best when it stays inside your native Salesforce automation stack.</li>
+      </ul>
+
+      <h2>What to Evaluate in a Salesforce Document &amp; E-Signature Solution</h2>
+      <p>Before selecting a tool for your Salesforce org, align with stakeholders on the criteria that matter most to operations, IT, and security:</p>
+      <ul>
+        <li><strong>Native execution vs. external cloud sync</strong> and whether templates, rendering, and signing run inside Salesforce or on external servers.</li>
+        <li><strong>Data residency and security perimeter</strong> including where document payloads, signer data, and audit logs reside.</li>
+        <li><strong>Template authoring and localization</strong> such as modular rich-text sections, structured tables, dynamic merge fields, and multi-language support.</li>
+        <li><strong>Supported output formats</strong> including PDF, Word, PowerPoint, Excel, web views, and dynamic emails.</li>
+        <li><strong>E-signature and audit trail controls</strong> such as sequential routing, CC/Observers, guest portal signing, PIN verification, signature capture, and audit logs.</li>
+        <li><strong>Automation and bulk workflows</strong> including Screen Flows, bulk document generation, and Experience Cloud publishing.</li>
+        <li><strong>Total cost of ownership</strong> across user licenses, feature tiers, API/sync limits, and ongoing admin effort.</li>
+      </ul>
+
+      <h2>DRTE: 100% Salesforce-Native Document Generation &amp; E-Signature</h2>
+      <p><strong>DRTE</strong> is built to run 100% natively on the Salesforce platform and Experience Cloud--with no Connected Apps, no external servers, and no third-party Word template dependencies. All document authoring, rendering, and e-signature workflows remain inside your Salesforce org.</p>
+      <p>Admins and authors build modular templates using the <strong>Sections Editor</strong>, <strong>RichTables</strong>, dynamic merge fields, and <strong>multi-language localization</strong>. Rather than limiting teams to a single output format, DRTE supports client-side exports to <strong>PDF, Word (<code>.docx</code>), PowerPoint (<code>.pptx</code>), and Excel (<code>.xlsx</code>)</strong>, alongside Screen Flow actions, Dynamic Emails, <strong>Mass Merge</strong> for bulk generation, automated Certificates of Completion, and a native <strong>Knowledge Article add-on</strong> for Salesforce LWR sites.</p>
+      <p>DRTE also provides a <strong>100% native e-signature workflow</strong> featuring sequential routing, CC/Observer roles, Experience Cloud guest user signing, PIN verification, HTML5 Canvas signature capture, IP address and timestamp audit trails, and Platform Event support when Guest User signing needs elevated system context for post-signature record updates.</p>
+      <p><strong>Where it shines:</strong> Organizations that prioritize strict Salesforce-native data residency, zero external servers or Connected Apps, multi-format exports (including <code>.docx</code>, <code>.pptx</code>, and <code>.xlsx</code>), and native Flow and Experience Cloud automation.</p>
+
+      <h2>External SaaS Document Tools: Connected Cloud Workflows</h2>
+      <p><strong>External SaaS document and e-signature tools</strong> typically integrate with Salesforce via an external app connector while hosting template builders, document storage, and signing experiences on a separate cloud platform. They sync Salesforce record and line-item data across an API connection and push document status or field updates back into CRM.</p>
+      <p>In general, these connected platforms often emphasize external drag-and-drop web editors, reusable content blocks, multi-party signing workflows, and commercial deal-room features such as recipient view tracking or embedded payment collection--typically licensed per user across tiered plans or add-ons.</p>
+      <p><strong>Where they shine:</strong> Sales teams that specifically want external recipient engagement analytics, built-in payment collection inside proposals, or a standalone cloud deal workspace outside Salesforce.</p>
+      <p><strong>Worth validating:</strong> Because document generation and signing occur outside Salesforce, teams should review third-party data residency and sub-processor approvals, OAuth/API sync reliability, and per-user tier pricing as seat counts grow.</p>
+
+      <h2>DRTE vs. External SaaS Document Tools at a Glance</h2>
+      <div class="cl-table-wrap">
+        <table class="cl-table">
+          <thead>
+            <tr><th scope="col">Criteria</th><th scope="col">DRTE (100% Native)</th><th scope="col">External SaaS Tools</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Architecture</th><td>100% Salesforce-native; no external servers, APIs, or Connected Apps</td><td>Connected external SaaS; External App integration with external cloud servers</td></tr>
+            <tr><th scope="row">Data residency</th><td>Stays inside Salesforce org and Experience Cloud</td><td>Document payloads and signing activity hosted on external cloud servers</td></tr>
+            <tr><th scope="row">Template authoring</th><td>Native Sections Editor, RichTables, multi-language templates; no external Word dependency</td><td>External web builder / template editor managed outside Salesforce</td></tr>
+            <tr><th scope="row">Salesforce data &amp; Flows</th><td>Direct native record access, Screen Flow actions, Dynamic Emails, Platform Events</td><td>API/webhook sync between Salesforce objects and external platform</td></tr>
+            <tr><th scope="row">Output formats</th><td>PDF, Word (<code>.docx</code>), PowerPoint (<code>.pptx</code>), Excel (<code>.xlsx</code>)</td><td>Typically web-based documents and PDF downloads</td></tr>
+            <tr><th scope="row">E-signature &amp; audit</th><td>Native sequential routing, CC/Observers, guest signing, PIN, Canvas signature, IP/timestamp logs &amp; Certificate</td><td>Multi-party signing, reminders, external audit trail &amp; certificate</td></tr>
+            <tr><th scope="row">Bulk &amp; extensions</th><td>Mass Merge, Certificate of Completion, LWR Knowledge Article add-on</td><td>Bulk send, content libraries, or commercial add-ons depending on tier</td></tr>
+            <tr><th scope="row">Pricing &amp; governance</th><td>Native Salesforce model without external sync tier gates</td><td>Often per-user tiered subscriptions with feature/add-on gates and vendor review</td></tr>
+            <tr><th scope="row">Best fit</th><td>Teams wanting native security, multi-format exports &amp; Flow control</td><td>Teams prioritizing external deal-room tracking or embedded payments</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cl-note">This comparison reflects architectural patterns and general product capabilities at the time of writing. Always verify exact features, security terms, and pricing directly with the solution provider.</p>
+
+      <h2>How to Choose the Right Approach for Your Org</h2>
+      <p>Choosing between a 100% native solution and an external SaaS tool comes down to your security posture, required formats, and operational priorities:</p>
+      <ul>
+        <li><strong>Choose DRTE if data residency and native execution are non-negotiable,</strong> keeping templates, rendering, e-signatures, and audit trails inside Salesforce without third-party servers or Connected Apps.</li>
+        <li><strong>Choose DRTE if you need multi-format exports and deep Flow automation,</strong> such as generating <code>.docx</code>, <code>.pptx</code>, or <code>.xlsx</code> files alongside PDFs, running Mass Merge, or handling Guest User signing with Platform Events.</li>
+        <li><strong>Consider an external SaaS tool only if specific external deal-room capabilities</strong>--such as recipient view analytics or built-in payments--outweigh keeping document workflows strictly native to Salesforce.</li>
+      </ul>
+      <aside class="cl-callout"><p>When documents, signatures, and audit trails stay native to Salesforce, your security model, automation, and reporting stay under one roof.</p></aside>
+
+      <h2>Questions to Ask in Every Evaluation</h2>
+      <ul>
+        <li>Do templates, rendered files, and e-signature audit records ever leave our Salesforce org?</li>
+        <li>Can we generate the exact output formats our teams need--PDF, Word, PowerPoint, or Excel--without extra manual conversion?</li>
+        <li>How do guest signers, routing rules, and post-signature record updates work with our security and sharing model?</li>
+        <li>How easily can admins build, localize, and maintain templates alongside our Salesforce Flows?</li>
+        <li>What is the all-in cost across users, add-ons, and ongoing administration as our usage grows?</li>
+      </ul>
+
+      <h2>The Bottom Line</h2>
+      <p>Both 100% Salesforce-native and external SaaS tools can streamline document generation and signing, but they make very different trade-offs. <strong>External SaaS tools</strong> route workflows through a separate cloud platform and API sync, whereas <strong>DRTE</strong> keeps everything 100% native inside Salesforce with multi-format exports, native e-signatures, and zero external data dependencies.</p>
+      <p><strong>Want to see how 100% Salesforce-native document generation and e-signature works in practice? Book a walkthrough with CodeyLabs to explore DRTE in your own scenario.</strong></p>
+    </article>
+    <aside class="cl-author">
+      <span class="cl-author__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+      <div><p>Written by the CodeyLabs Team</p><p>Discover how DRTE delivers 100% native document generation and e-signature on Salesforce. <a href="https://www.linkedin.com/company/codeylabs" target="_blank">Follow CodeyLabs</a> on LinkedIn for more insights.</p></div>
+    </aside>
+    <div class="cl-share"><span>Share:</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.codeylabs.com/blogdrtenativevsexternalsaas.html" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:?subject=DRTE%20vs.%20External%20SaaS%20Document%20Tools%3A%20Native%20vs.%20Connected%20on%20Salesforce&amp;body=https://www.codeylabs.com/blogdrtenativevsexternalsaas.html">Email</a></div>
+  </div>
+</section>
+
+<section class="cl-section cl-section--soft" aria-labelledby="moreT">
+  <div class="cl-container">
+    <div class="cl-head cl-head--center"><span class="cl-eyebrow">Keep reading</span><h2 class="cl-h2" id="moreT">More from the CodeyLabs blog</h2></div>
+    <div class="cl-bgrid">
+      <article class="cl-bcard"><div class="cl-meta"><span class="cl-tag cl-tag--quotex">QuoteX</span></div><h3><a href="/blogquotexpresalessuccess.html">Accelerating Sales Success with QuoteX</a></h3><p>Discover how QuoteX revolutionizes the presales process by streamlining proposal creation, ensuring pricing accuracy, accelerating deal cycles, and empowering sales teams to win more business.</p><a class="cl-readmore" href="/blogquotexpresalessuccess.html">Read More<span class="cl-arrow" aria-hidden="true">&rarr;</span></a></article>
+      <article class="cl-bcard"><div class="cl-meta"><span class="cl-tag cl-tag--quotex">QuoteX</span></div><h3><a href="/blogautomatedtimeline.html">Streamline Project Planning with Automated Timeline Creation</a></h3><p>Discover how QuoteX's automated timeline creation feature transforms project planning by saving time, increasing accuracy, and enhancing collaboration through intelligent scope-to-schedule conversion.</p><a class="cl-readmore" href="/blogautomatedtimeline.html">Read More<span class="cl-arrow" aria-hidden="true">&rarr;</span></a></article>
+      <article class="cl-bcard"><div class="cl-meta"><span class="cl-tag cl-tag--quotex">QuoteX</span></div><h3><a href="/blogscopingchallenges.html">Solving Scoping and Quoting Challenges- How QuoteX Revolutionizes Project Management</a></h3><p>Discover how QuoteX transforms project management by providing centralized scope repositories, eliminating ambiguities, optimizing resource allocation, and streamlining the entire quoting process for better outcomes.</p><a class="cl-readmore" href="/blogscopingchallenges.html">Read More<span class="cl-arrow" aria-hidden="true">&rarr;</span></a></article>
+    </div>
+  </div>
+</section>
+
+<section class="cl-section cl-section--tight" aria-labelledby="ctaT">
+  <div class="cl-container">
+    <div class="cl-pcta">
+      <div><h2 id="ctaT">Want to see DRTE in action?</h2><p>Book a walkthrough and see how 100% Salesforce-native document generation and e-signature fits your workflow.</p></div>
+      <div class="cl-pcta__actions"><a class="cl-btn cl-btn--dark" href="/meetceo.html">Book a Walkthrough</a><a class="cl-btn cl-btn--ghost" href="/blogs.html">All articles</a></div>
+    </div>
+  </div>
+</section>
+<script>document.querySelectorAll('.cl-reveal').forEach(function(el){el.classList.add('is-in');});</script>

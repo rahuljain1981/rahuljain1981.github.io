@@ -1,0 +1,293 @@
+---
+layout: default
+pagename: blogbyobcustomizationsalesforce.html
+title: How to Customize Salesforce UI Without Code | CodeyLabs BYOB
+description: Stop fighting Salesforce's UI. Brand record pages, dynamically override field labels, highlight critical data, and color-code list views--all 100% native, no code. See how CodeyLabs BYOB works.
+ogtitle: How to Customize Salesforce UI Without Code | CodeyLabs BYOB
+ogdescription: Stop fighting Salesforce's UI. Brand record pages, dynamically override field labels, highlight critical data, and color-code list views--all 100% native, no code. See how CodeyLabs BYOB works.
+ogimage: https://www.codeylabs.com/assets/img/Blogs/byob-salesforce-ui-customization.png
+canonical: https://www.codeylabs.com/blogbyobcustomizationsalesforce.html
+keywords: CodeyLabs BYOB, Salesforce UI customization, no-code Salesforce branding, dynamic field labels, field highlighter, list view row highlighting, Salesforce admin tools, Build Your Own Branding, Salesforce Lightning customization, CodeyLabs
+---
+
+<style id="cl-blog-post-styles">
+/* Self-contained styles for CodeyLabs blog posts (uses variables, header, footer and .cl-btn from base styles.css) */
+[hidden]{display:none!important}
+.cl-arrow{display:inline-block;margin-left:6px;transition:transform .2s}
+.cl-btn:hover .cl-arrow,a:hover>.cl-arrow{transform:translateX(4px)}
+.cl-section--tight{padding:56px 0}
+.cl-phero{padding:56px 0 52px;text-align:center;background:radial-gradient(800px 360px at 85% -25%,rgba(255,206,49,.38),transparent 60%),radial-gradient(640px 320px at 0% 0%,rgba(13,157,218,.16),transparent 60%),linear-gradient(180deg,#fff 0%,var(--cl-soft) 100%);border-bottom:1px solid var(--cl-line)}
+.cl-crumb{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--cl-muted);margin-bottom:22px}
+.cl-crumb a{color:var(--cl-blue-d)!important}
+.cl-crumb a:hover{text-decoration:underline!important}
+.cl-crumb span[aria-hidden]{opacity:.5}
+.cl-phero h1{font-size:clamp(28px,4.2vw,48px);line-height:1.12;letter-spacing:-.025em;font-weight:800;color:var(--cl-ink);margin:0 auto 22px;max-width:900px}
+.cl-phero__sub{font-size:clamp(17px,2vw,20px);color:var(--cl-muted);max-width:760px;margin:-6px auto 22px}
+.cl-meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px}
+.cl-tag{font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--cl-soft);color:var(--cl-text);border:1px solid var(--cl-line)}
+.cl-tag--byob{background:#E8F7EE;color:#0B6B3A;border-color:#B9E6C9}
+.cl-tag--industry{background:rgba(13,157,218,.1);color:var(--cl-blue-d);border-color:rgba(13,157,218,.25)}
+.cl-tag--auto{background:#EEF1FF;color:#3b4bd1;border-color:#D7DCFF}
+.cl-read{font-size:14px;color:var(--cl-muted);font-weight:500}
+
+.cl-cover{max-width:960px;margin:-1px auto 0;padding:0 24px}
+.cl-cover img{display:block;width:100%;height:auto;max-height:480px;object-fit:cover;border-radius:24px;box-shadow:var(--cl-shadow-lg);border:6px solid #fff;margin-top:40px}
+
+.cl-article{max-width:760px;margin:0 auto;font-size:18.5px;line-height:1.85;color:var(--cl-text)}
+.cl-article p{margin:0 0 24px}
+.cl-article > p:first-child{font-size:21px;line-height:1.7;color:var(--cl-ink);font-weight:500}
+.cl-article strong,.cl-article b{color:var(--cl-ink)}
+.cl-article a{color:var(--cl-blue-d);text-decoration:underline}
+.cl-article h2{font-size:clamp(24px,3vw,32px);line-height:1.25;letter-spacing:-.015em;font-weight:800;color:var(--cl-ink);margin:52px 0 18px;padding-top:6px}
+.cl-article ul{list-style:none;margin:0 0 26px;padding:0}
+.cl-article ul li{position:relative;padding-left:32px;margin-bottom:14px}
+.cl-article ul li::before{content:"";position:absolute;left:0;top:8px;width:18px;height:18px;border-radius:50%;background:var(--cl-yellow-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1220' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat}
+.cl-callout{margin:36px 0;padding:26px 30px;background:var(--cl-yellow-l);border-left:5px solid var(--cl-yellow);border-radius:0 18px 18px 0}
+.cl-callout p{margin:0;font-size:20px;line-height:1.6;font-weight:600;color:var(--cl-ink)}
+
+/* In-article QuoteX screenshot figures */
+.cl-figure{margin:34px 0 38px;background:#fff;border:1px solid var(--cl-line);border-radius:20px;padding:12px;box-shadow:var(--cl-shadow-md)}
+.cl-figure img{display:block;width:100%;height:auto;border-radius:12px}
+.cl-figure figcaption{margin-top:12px;padding:0 6px 4px;font-size:14.5px;line-height:1.5;color:var(--cl-muted);text-align:center}
+
+/* video frames: fixed 16:9 box, independent of any grid */
+.cl-vframe{position:relative!important;display:block!important;width:100%!important;height:0!important;padding:0 0 56.25% 0!important;margin:36px 0!important;border:0!important;border-radius:20px!important;overflow:hidden!important;background:#000!important;box-shadow:var(--cl-shadow-lg)!important}
+.cl-vframe iframe{position:absolute!important;top:0!important;left:0!important;width:100%!important;height:100%!important;border:0!important;display:block!important;visibility:visible!important;opacity:1!important}
+
+.cl-author{max-width:760px;margin:56px auto 0;display:flex;gap:20px;align-items:center;background:var(--cl-soft);border:1px solid var(--cl-line);border-radius:22px;padding:26px 30px}
+.cl-author__ic{flex:none;width:56px;height:56px;border-radius:50%;background:var(--cl-yellow);display:grid;place-items:center;color:var(--cl-ink)}
+.cl-author__ic svg{width:26px;height:26px}
+.cl-author p{margin:0;font-size:16px;line-height:1.6}
+.cl-author p:first-child{font-weight:800;color:var(--cl-ink);font-size:17px;margin-bottom:4px}
+.cl-author a{color:var(--cl-blue-d);font-weight:600;text-decoration:underline}
+.cl-share{max-width:760px;margin:22px auto 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cl-share span{font-weight:700;color:var(--cl-ink)}
+.cl-share a{font-size:14px;font-weight:600;color:var(--cl-text);background:#fff;border:1.5px solid var(--cl-line);border-radius:999px;padding:8px 16px;transition:border-color .2s,color .2s}
+.cl-share a:hover{border-color:var(--cl-ink);color:var(--cl-ink)}
+
+.cl-head--center{text-align:center}
+.cl-bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cl-bcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--cl-line);border-radius:22px;padding:26px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.cl-bcard:hover{transform:translateY(-5px);box-shadow:var(--cl-shadow-md)}
+.cl-bcard .cl-meta{justify-content:flex-start;margin-bottom:12px}
+.cl-bcard h3{font-size:19px;line-height:1.3;font-weight:800;letter-spacing:-.01em;margin:0 0 10px}
+.cl-bcard h3 a{color:var(--cl-ink)}
+.cl-bcard h3 a:hover{color:var(--cl-blue-d)}
+.cl-bcard p{flex:1;margin:0 0 16px;font-size:15.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cl-readmore{font-weight:700;color:var(--cl-blue-d)!important;align-self:flex-start}
+
+.cl-pcta{display:flex;align-items:center;justify-content:space-between;gap:32px;border-radius:32px;padding:46px 52px;background:linear-gradient(135deg,var(--cl-yellow),#FFE07A)}
+.cl-pcta h2{font-size:clamp(24px,3vw,34px);font-weight:800;color:var(--cl-ink);margin:0 0 6px;letter-spacing:-.015em}
+.cl-pcta p{margin:0;color:var(--cl-ink);max-width:560px}
+.cl-pcta__actions{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:960px){.cl-bgrid{grid-template-columns:1fr}.cl-pcta{flex-direction:column;align-items:flex-start;padding:34px 26px}}
+@media (max-width:600px){
+  .cl-article{font-size:17.5px}.cl-article > p:first-child{font-size:19px}
+  .cl-callout{padding:20px 20px}.cl-callout p{font-size:18px}
+  .cl-author{flex-direction:column;align-items:flex-start;padding:22px}
+  .cl-cover{padding:0 16px}.cl-cover img{border-width:4px;margin-top:28px}
+  .cl-figure{padding:8px;border-radius:16px}
+}
+@media (prefers-reduced-motion:reduce){.cl-bcard{transition:none}}
+.cl-reveal{opacity:1;transform:none}
+/* comparison table */
+.cl-table-wrap{overflow-x:auto;margin:30px 0 36px;border:1px solid var(--cl-line);border-radius:18px;background:#fff}
+.cl-table{width:100%;min-width:640px;border-collapse:collapse;font-size:15.5px;line-height:1.55}
+.cl-table th,.cl-table td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--cl-line)}
+.cl-table thead th{background:var(--cl-soft);color:var(--cl-ink);font-weight:800;font-size:15px}
+.cl-table tbody th{color:var(--cl-ink);font-weight:700;width:22%}
+.cl-table tbody tr:last-child th,.cl-table tbody tr:last-child td{border-bottom:0}
+.cl-table td:nth-child(2){background:rgba(255,206,49,.12)}
+.cl-note{font-size:15px!important;line-height:1.65!important;color:var(--cl-muted)!important;font-weight:400!important}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "How to Customize Salesforce UI Without Code",
+      "description": "Stop fighting Salesforce's UI. Brand record pages, dynamically override field labels, highlight critical data, and color-code list views--all 100% native, no code. See how CodeyLabs BYOB works.",
+      "image": "https://www.codeylabs.com/assets/img/Blogs/byob-salesforce-ui-customization.png",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "mainEntityOfPage": "https://www.codeylabs.com/blogbyobcustomizationsalesforce.html",
+      "author": { "@type": "Person", "name": "Rahul Jain" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "CodeyLabs",
+        "url": "https://www.codeylabs.com",
+        "logo": { "@type": "ImageObject", "url": "https://www.codeylabs.com/assets/img/codeylabs_logo.svg" },
+        "sameAs": [
+          "https://www.linkedin.com/company/codeylabs",
+          "https://www.youtube.com/@CodeyLabs"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is CodeyLabs BYOB?",
+          "acceptedAnswer": { "@type": "Answer", "text": "CodeyLabs BYOB (Build Your Own Branding) is a 100% native Salesforce suite that lets administrators brand record pages, dynamically change field labels, highlight critical fields, add contextual help, and color-code list view rows--all without writing code." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need developers to customize Salesforce UI with BYOB?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. BYOB components are configured through the Lightning App Builder and Custom Metadata using drag-and-drop and simple settings, so Salesforce admins and consultants can ship UI changes without developer involvement." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Salesforce editions support CodeyLabs BYOB?",
+          "acceptedAnswer": { "@type": "Answer", "text": "BYOB is designed for Salesforce Enterprise, Unlimited, and Developer editions. After installing the managed package, complete the mandatory setup in Custom Settings > Byob Elements before adding components to record pages." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<section class="cl-phero" aria-labelledby="pTitle">
+  <div class="cl-container">
+    <nav class="cl-crumb" aria-label="Breadcrumb"><a href="/blogs.html">Blogs</a><span aria-hidden="true">/</span><span>BYOB</span></nav>
+    <h1 id="pTitle">How to Customize Salesforce UI Without Code</h1>
+    <p class="cl-phero__sub">Stop fighting the Lightning Experience. Brand record pages, dynamically override field labels, highlight critical data, and color-code list views--all 100% native, no code.</p>
+
+    <div class="cl-meta"><span class="cl-tag cl-tag--byob">BYOB</span><span class="cl-tag cl-tag--industry">Salesforce Admin</span><span class="cl-read">6 min read</span></div>
+  </div>
+</section>
+
+<!-- HERO COVER IMAGE PLACEHOLDER (1200x630 recommended) -->
+<div class="cl-cover">
+  <img src="/assets/img/Blogs/byob-salesforce-ui-customization.png" alt="CodeyLabs BYOB components customizing a Salesforce Lightning record page with dynamic field labels and highlights" />
+</div>
+
+<section class="cl-section" aria-label="Article">
+  <div class="cl-container">
+    <article class="cl-article">
+      <p>Every Salesforce admin has lived this moment: the data model is clean, the automations are solid, and then a user logs in and asks, "Why does this field say 'National ID' when I'm in Brazil?" You don't need a developer, a new custom object, or a six-week project to fix that. You need <strong>CodeyLabs BYOB</strong>--a 100% native, no-code suite that lets you brand, label, and highlight the Lightning Experience exactly how you want.</p>
+      <p>Whether you're managing a multi-country rollout, a post-merger consolidation, or a team that keeps missing critical fields, BYOB gives you pixel-level control through drag-and-drop components in the Lightning App Builder--no Apex, no LWC, no maintenance debt.</p>
+      <aside class="cl-callout"><p>Your Salesforce shouldn't just store data. It should speak your brand's language--and guide users to the right action, every time.</p></aside>
+
+      <!-- OPTIONAL: YOUTUBE DEMO EMBED (Uncomment and replace VIDEO_ID once uploaded)-->
+      <div class="cl-vframe">
+        <iframe src="https://www.youtube.com/embed/IsIKoCtGYSE" title="CodeyLabs BYOB Demo: Branding, Field Labels, and List View Highlighting in Salesforce" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+
+      <h2>Why Salesforce Admins Need Native UI Control</h2>
+      <p>Out of the box, Salesforce is powerful but uniform. When your business spans regions, brands, or product lines, that uniformity becomes friction. Admins typically respond with record types, page layout sprawl, and custom fields--each adding maintenance overhead.</p>
+      <ul>
+        <li><strong>Label mismatch slows users down.</strong> A single <code>National_ID__c</code> field can't naturally serve USA, Brazil, and Europe without confusing someone.</li>
+        <li><strong>Layout sprawl compounds.</strong> Building a page layout per scenario feels fast until you're maintaining dozens of them every quarter.</li>
+        <li><strong>Critical fields get missed.</strong> Without visual cues, users skip non-mandatory fields that matter for reporting and compliance.</li>
+        <li><strong>List views bloat.</strong> Teams create throwaway list views to spot stale deals instead of getting Excel-like visual highlighting in one place.</li>
+      </ul>
+
+      <h2>How to Brand a Record Page with Branding Sets</h2>
+      <p>Branding Sets let you recolor a record page's key visual elements to match your company identity--without custom CSS. Here's how to get started inside Salesforce:</p>
+      <ul>
+        <li><strong>Install the BYOB package and complete setup.</strong> Navigate to <em>Custom Settings → Byob Elements</em> and configure your organization-level defaults. Skipping this step means components won't render.</li>
+        <li><strong>Open the Lightning App Builder.</strong> Edit the record page you want to brand and drag a <strong>Branding Set</strong> component onto the page.</li>
+        <li><strong>Pick your colors.</strong> Customize header background, widget background, button colors, and the active tab accent--using HEX, RGB, or RGBA values.</li>
+        <li><strong>Use conditional branding where it counts.</strong> Apply dynamic color-coding based on field values--for example, different themes per brand on a merged Case page.</li>
+      </ul>
+
+      <!-- SCREENSHOT 1: Branding Sets Configuration in Lightning App Builder -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/byob-branding-sets.png" alt="Configuring CodeyLabs BYOB Branding Sets in Salesforce Lightning App Builder with custom colors" loading="lazy" />
+        <figcaption>Step 1: Configuring Branding Sets in the Lightning App Builder--header, widget, button, and tab colors.</figcaption>
+      </figure>
+
+      <h2>How to Dynamically Override Field Labels</h2>
+      <p>The <strong>Field Label Overrider</strong> is the component admins fall in love with. It changes a field's label on a record page based on conditions--user country, record type, product line--while keeping your data model clean in a single field.</p>
+      <ul>
+        <li><strong>One field, many labels.</strong> Display <code>National_ID__c</code> as "SSN / EIN" for US records, "CPF / CNPJ" for Brazil, and "VAT Number" for Europe.</li>
+        <li><strong>Break the 40-character label limit.</strong> Write descriptive, guidance-rich labels that tell users exactly what to enter.</li>
+        <li><strong>Avoid extra fields and layouts.</strong> Instead of dozens of custom fields for each scenario, reuse one field and adapt its label contextually.</li>
+      </ul>
+
+      <!-- SCREENSHOT 2: Field Label Overrider Configuration -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/byob-field-label-overrider.png" alt="CodeyLabs BYOB Field Label Overrider dynamically changing a field label based on record conditions in Salesforce" loading="lazy" />
+        <figcaption>Step 2: Field Label Overrider changing a field's label dynamically based on record criteria--no new fields required.</figcaption>
+      </figure>
+
+      <h2>How to Highlight Critical Fields at a Glance</h2>
+      <p>Two highlighter components make important data impossible to miss--both configured directly in the Lightning App Builder:</p>
+      <ul>
+        <li><strong>Field Highlighter.</strong> Apply custom colors, font weights, and status pills like "Due in 3 Days." Combine with Salesforce's standard <em>Set Component Visibility</em> to highlight only when criteria are met.</li>
+        <li><strong>Field Highlighter By Date.</strong> Automatically flag records based on how a Date field compares to today--using conditions like <code>TODAY</code>, <code>THIS_WEEK</code>, <code>LAST_N_DAYS:7</code>, and more.</li>
+        <li><strong>Countdown pills.</strong> Display "Overdue by 1 Day" in bold red to drive urgency on stale opportunities or SLA-bound cases.</li>
+      </ul>
+
+      <!-- SCREENSHOT 3: Field Highlighter with Status Pill -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/byob-field-highlighter.png" alt="CodeyLabs BYOB Field Highlighter showing a status pill and custom colors on a Salesforce record page" loading="lazy" />
+        <figcaption>Step 3: Field Highlighter with a status pill drawing attention to a deadline-critical field.</figcaption>
+      </figure>
+
+      <h2>How to Color-Code List View Rows Like Excel</h2>
+      <p>Instead of creating twenty throwaway list views, use <strong>List View Row Highlighting</strong> and the <strong>Row Highlight Configurator</strong> to visually flag records directly in a single list view.</p>
+      <ul>
+        <li><strong>Add the Row Highlight Configurator</strong> as a Utility Item in the Lightning App Builder.</li>
+        <li><strong>Create rules with AND logic</strong>--for example, highlight rows where Region = 'West' AND Lead Source = 'Web'.</li>
+        <li><strong>Choose from eight colors</strong> to match your brand or urgency level.</li>
+        <li><strong>Stop list view bloat</strong> and give users Excel-like visual clarity for stale deals, blank "Next Step" fields, and high-value opportunities.</li>
+      </ul>
+
+      <!-- SCREENSHOT 4: List View Row Highlighting -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/byob-list-view-rows.png" alt="CodeyLabs BYOB Row Highlight Configurator showing conditional color-coded rows in a Salesforce list view" loading="lazy" />
+        <figcaption>Step 4: Conditional row highlighting in a Salesforce list view--one view, instant clarity.</figcaption>
+      </figure>
+
+      <h2>BYOB Components at a Glance</h2>
+      <div class="cl-table-wrap">
+        <table class="cl-table">
+          <thead>
+            <tr><th scope="col">Component</th><th scope="col">What It Does</th><th scope="col">Best For</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Branding Sets</th><td>Custom colors for header, widgets, buttons, and tabs</td><td>Multi-brand orgs, post-merger consolidation</td></tr>
+            <tr><th scope="row">Scheduled Event-Based Branding</th><td>Temporary themes that auto-revert after an event</td><td>Holiday campaigns, product launches</td></tr>
+            <tr><th scope="row">Field Highlighter</th><td>Color, bold, and status pills on critical fields</td><td>Data quality, deadline tracking</td></tr>
+            <tr><th scope="row">Field Highlighter By Date</th><td>Flags records based on Date field vs. today</td><td>Opportunities closing this week, SLA cases</td></tr>
+            <tr><th scope="row">Field Label Overrider</th><td>Dynamic labels per country, record type, or product</td><td>Global orgs, product-line variations</td></tr>
+            <tr><th scope="row">Contextual Help</th><td>Tooltips on standard, custom, and related-list buttons</td><td>Reducing support tickets, standardizing actions</td></tr>
+            <tr><th scope="row">List View Row Highlighting</th><td>Conditional row colors with AND logic</td><td>Stale deals, blank fields, priority accounts</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cl-note">All components are configured through the Lightning App Builder and Custom Metadata--no code, no deployment pipelines.</p>
+
+      <h2>Real Results from Real Orgs</h2>
+      <p>BYOB isn't just cosmetic--it changes the numbers that matter. An enterprise lending firm using the Field Label Overrider on a single Opportunity object reported:</p>
+      <ul>
+        <li><strong>90% reduction</strong> in layout maintenance</li>
+        <li><strong>35% faster</strong> loan onboarding</li>
+        <li><strong>40% drop</strong> in validation errors</li>
+      </ul>
+      <p>After a corporate merger, another organization used Branding Sets to color-code Case pages by brand--eliminating agent confusion overnight and restoring triage speed.</p>
+
+      <h2>The Bottom Line</h2>
+      <p>You've spent years perfecting your data model. Your UI deserves the same care--and with <strong>CodeyLabs BYOB</strong>, you don't need a developer backlog to get there. Brand record pages, dynamically override field labels, highlight critical data, and color-code list views--all natively, all no-code, all yours.</p>
+      <p>If you're on Salesforce Enterprise, Unlimited, or Developer edition, you're ready to go. Install the package, complete the mandatory setup in <em>Custom Settings → Byob Elements</em>, and drag your first component onto a Lightning record page. Your users will notice the difference immediately.</p>
+    </article>
+    <aside class="cl-author">
+      <span class="cl-author__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+      <div><p>Written by the CodeyLabs Team</p><p>Discover how CodeyLabs BYOB helps admins brand and guide the Salesforce experience. <a href="https://www.linkedin.com/company/codeylabs" target="_blank">Follow CodeyLabs</a> on LinkedIn for more insights, or reach out at <a href="mailto:info@codeylabs.com">info@codeylabs.com</a>.</p></div>
+    </aside>
+    <div class="cl-share"><span>Share:</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.codeylabs.com/blogbyobcustomizationsalesforce.html" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:?subject=How%20to%20Customize%20Salesforce%20UI%20Without%20Code&amp;body=https://www.codeylabs.com/blogbyobcustomizationsalesforce.html">Email</a></div>
+  </div>
+</section>
+
+
+<section class="cl-section cl-section--tight" aria-labelledby="ctaT">
+  <div class="cl-container">
+    <div class="cl-pcta">
+      <div><h2 id="ctaT">Ready to brand your Salesforce org?</h2><p>Tell us your biggest UI challenge and we'll show you exactly which BYOB component solves it. Email <a href="mailto:info@codeylabs.com" style="color:var(--cl-ink);font-weight:700;text-decoration:underline">info@codeylabs.com</a> or book a demo.</p></div>
+      <div class="cl-pcta__actions"><a class="cl-btn cl-btn--dark" href="mailto:info@codeylabs.com?subject=BYOB%20Demo%20Request">Email info@codeylabs.com</a><a class="cl-btn cl-btn--ghost" href="/blogs.html">All articles</a></div>
+    </div>
+  </div>
+</section>
+<script>document.querySelectorAll('.cl-reveal').forEach(function(el){el.classList.add('is-in');});</script>

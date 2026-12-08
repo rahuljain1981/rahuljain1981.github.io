@@ -1,0 +1,270 @@
+---
+layout: default
+pagename: blogfeedback360native.html
+title: Collect Feedback Where Your Customer Data Already Lives | CodeyLabs
+description: A low CSAT that lands in a spreadsheet next week isn't an alert, it's an autopsy. See how Feedback360 runs surveys, assessments, and mock tests natively inside Salesforce--with responses on the record.
+ogtitle: Collect Feedback Where Your Customer Data Already Lives | CodeyLabs
+ogdescription: A low CSAT that lands in a spreadsheet next week isn't an alert, it's an autopsy. See how Feedback360 runs surveys, assessments, and mock tests natively inside Salesforce--with responses on the record.
+ogimage: https://www.codeylabs.com/assets/img/Blogs/feedback360-native-surveys.png
+canonical: https://www.codeylabs.com/blogfeedback360native.html
+keywords: Feedback360, Salesforce survey app, native NPS CSAT Salesforce, survey management, assessment platform, mock tests Salesforce, CodeyLabs
+---
+
+<style id="cl-blog-post-styles">
+/* Self-contained styles for CodeyLabs blog posts (uses variables, header, footer and .cl-btn from base styles.css) */
+[hidden]{display:none!important}
+.cl-arrow{display:inline-block;margin-left:6px;transition:transform .2s}
+.cl-btn:hover .cl-arrow,a:hover>.cl-arrow{transform:translateX(4px)}
+.cl-section--tight{padding:56px 0}
+.cl-phero{padding:56px 0 52px;text-align:center;background:radial-gradient(800px 360px at 85% -25%,rgba(255,206,49,.38),transparent 60%),radial-gradient(640px 320px at 0% 0%,rgba(13,157,218,.16),transparent 60%),linear-gradient(180deg,#fff 0%,var(--cl-soft) 100%);border-bottom:1px solid var(--cl-line)}
+.cl-crumb{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--cl-muted);margin-bottom:22px}
+.cl-crumb a{color:var(--cl-blue-d)!important}
+.cl-crumb a:hover{text-decoration:underline!important}
+.cl-crumb span[aria-hidden]{opacity:.5}
+.cl-phero h1{font-size:clamp(28px,4.2vw,48px);line-height:1.12;letter-spacing:-.025em;font-weight:800;color:var(--cl-ink);margin:0 auto 22px;max-width:900px}
+.cl-phero__sub{font-size:clamp(17px,2vw,20px);color:var(--cl-muted);max-width:760px;margin:-6px auto 22px}
+.cl-meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px}
+.cl-tag{font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--cl-soft);color:var(--cl-text);border:1px solid var(--cl-line)}
+.cl-tag--quotex{background:var(--cl-yellow-l);color:#7a5a00;border-color:#FFE7A1}
+.cl-tag--drte{background:#F2E9FF;color:#5B21B6;border-color:#DBC8FF}
+.cl-tag--feedback{background:#E6F4FB;color:#0B5F87;border-color:#B9E0F2}
+.cl-tag--industry{background:rgba(13,157,218,.1);color:var(--cl-blue-d);border-color:rgba(13,157,218,.25)}
+.cl-tag--auto{background:#EEF1FF;color:#3b4bd1;border-color:#D7DCFF}
+.cl-read{font-size:14px;color:var(--cl-muted);font-weight:500}
+
+.cl-cover{max-width:960px;margin:-1px auto 0;padding:0 24px}
+.cl-cover img{display:block;width:100%;height:auto;max-height:480px;object-fit:cover;border-radius:24px;box-shadow:var(--cl-shadow-lg);border:6px solid #fff;margin-top:40px}
+
+.cl-article{max-width:760px;margin:0 auto;font-size:18.5px;line-height:1.85;color:var(--cl-text)}
+.cl-article p{margin:0 0 24px}
+.cl-article > p:first-child{font-size:21px;line-height:1.7;color:var(--cl-ink);font-weight:500}
+.cl-article strong,.cl-article b{color:var(--cl-ink)}
+.cl-article a{color:var(--cl-blue-d);text-decoration:underline}
+.cl-article h2{font-size:clamp(24px,3vw,32px);line-height:1.25;letter-spacing:-.015em;font-weight:800;color:var(--cl-ink);margin:52px 0 18px;padding-top:6px}
+.cl-article ul{list-style:none;margin:0 0 26px;padding:0}
+.cl-article ul li{position:relative;padding-left:32px;margin-bottom:14px}
+.cl-article ul li::before{content:"";position:absolute;left:0;top:8px;width:18px;height:18px;border-radius:50%;background:var(--cl-yellow-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1220' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat}
+.cl-callout{margin:36px 0;padding:26px 30px;background:var(--cl-yellow-l);border-left:5px solid var(--cl-yellow);border-radius:0 18px 18px 0}
+.cl-callout p{margin:0;font-size:20px;line-height:1.6;font-weight:600;color:var(--cl-ink)}
+
+/* In-article screenshots figures */
+.cl-figure{margin:34px 0 38px;background:#fff;border:1px solid var(--cl-line);border-radius:20px;padding:12px;box-shadow:var(--cl-shadow-md)}
+.cl-figure img{display:block;width:100%;height:auto;border-radius:12px}
+.cl-figure figcaption{margin-top:12px;padding:0 6px 4px;font-size:14.5px;line-height:1.5;color:var(--cl-muted);text-align:center}
+
+/* video frames: fixed 16:9 box, independent of any grid */
+.cl-vframe{position:relative!important;display:block!important;width:100%!important;height:0!important;padding:0 0 56.25% 0!important;margin:36px 0!important;border:0!important;border-radius:20px!important;overflow:hidden!important;background:#000!important;box-shadow:var(--cl-shadow-lg)!important}
+.cl-vframe iframe{position:absolute!important;top:0!important;left:0!important;width:100%!important;height:100%!important;border:0!important;display:block!important;visibility:visible!important;opacity:1!important}
+
+.cl-author{max-width:760px;margin:56px auto 0;display:flex;gap:20px;align-items:center;background:var(--cl-soft);border:1px solid var(--cl-line);border-radius:22px;padding:26px 30px}
+.cl-author__ic{flex:none;width:56px;height:56px;border-radius:50%;background:var(--cl-yellow);display:grid;place-items:center;color:var(--cl-ink)}
+.cl-author__ic svg{width:26px;height:26px}
+.cl-author p{margin:0;font-size:16px;line-height:1.6}
+.cl-author p:first-child{font-weight:800;color:var(--cl-ink);font-size:17px;margin-bottom:4px}
+.cl-author a{color:var(--cl-blue-d);font-weight:600;text-decoration:underline}
+.cl-share{max-width:760px;margin:22px auto 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cl-share span{font-weight:700;color:var(--cl-ink)}
+.cl-share a{font-size:14px;font-weight:600;color:var(--cl-text);background:#fff;border:1.5px solid var(--cl-line);border-radius:999px;padding:8px 16px;transition:border-color .2s,color .2s}
+.cl-share a:hover{border-color:var(--cl-ink);color:var(--cl-ink)}
+
+.cl-head--center{text-align:center}
+.cl-bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cl-bcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--cl-line);border-radius:22px;padding:26px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.cl-bcard:hover{transform:translateY(-5px);box-shadow:var(--cl-shadow-md)}
+.cl-bcard .cl-meta{justify-content:flex-start;margin-bottom:12px}
+.cl-bcard h3{font-size:19px;line-height:1.3;font-weight:800;letter-spacing:-.01em;margin:0 0 10px}
+.cl-bcard h3 a{color:var(--cl-ink)}
+.cl-bcard h3 a:hover{color:var(--cl-blue-d)}
+.cl-bcard p{flex:1;margin:0 0 16px;font-size:15.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cl-readmore{font-weight:700;color:var(--cl-blue-d)!important;align-self:flex-start}
+
+.cl-pcta{display:flex;align-items:center;justify-content:space-between;gap:32px;border-radius:32px;padding:46px 52px;background:linear-gradient(135deg,var(--cl-yellow),#FFE07A)}
+.cl-pcta h2{font-size:clamp(24px,3vw,34px);font-weight:800;color:var(--cl-ink);margin:0 0 6px;letter-spacing:-.015em}
+.cl-pcta p{margin:0;color:var(--cl-ink);max-width:560px}
+.cl-pcta__actions{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:960px){.cl-bgrid{grid-template-columns:1fr}.cl-pcta{flex-direction:column;align-items:flex-start;padding:34px 26px}}
+@media (max-width:600px){
+  .cl-article{font-size:17.5px}.cl-article > p:first-child{font-size:19px}
+  .cl-callout{padding:20px 20px}.cl-callout p{font-size:18px}
+  .cl-author{flex-direction:column;align-items:flex-start;padding:22px}
+  .cl-cover{padding:0 16px}.cl-cover img{border-width:4px;margin-top:28px}
+  .cl-figure{padding:8px;border-radius:16px}
+}
+@media (prefers-reduced-motion:reduce){.cl-bcard{transition:none}}
+.cl-reveal{opacity:1;transform:none}
+/* comparison table */
+.cl-table-wrap{overflow-x:auto;margin:30px 0 36px;border:1px solid var(--cl-line);border-radius:18px;background:#fff}
+.cl-table{width:100%;min-width:640px;border-collapse:collapse;font-size:15.5px;line-height:1.55}
+.cl-table th,.cl-table td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--cl-line)}
+.cl-table thead th{background:var(--cl-soft);color:var(--cl-ink);font-weight:800;font-size:15px}
+.cl-table tbody th{color:var(--cl-ink);font-weight:700;width:22%}
+.cl-table tbody tr:last-child th,.cl-table tbody tr:last-child td{border-bottom:0}
+.cl-table td:nth-child(2){background:rgba(255,206,49,.12)}
+.cl-note{font-size:15px!important;line-height:1.65!important;color:var(--cl-muted)!important;font-weight:400!important}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Collect Feedback Where Your Customer Data Already Lives",
+      "description": "A low CSAT that lands in a spreadsheet next week isn't an alert, it's an autopsy. See how Feedback360 runs surveys, assessments, and mock tests natively inside Salesforce--with responses on the record.",
+      "image": "https://www.codeylabs.com/assets/img/Blogs/feedback360-native-surveys.png",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "mainEntityOfPage": "https://www.codeylabs.com/blogfeedback360native.html",
+      "author": { "@type": "Person", "name": "Rahul Jain" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "CodeyLabs",
+        "url": "https://www.codeylabs.com",
+        "logo": { "@type": "ImageObject", "url": "https://www.codeylabs.com/assets/img/codeylabs_logo.svg" },
+        "sameAs": [
+          "https://www.linkedin.com/company/codeylabs",
+          "https://www.youtube.com/@CodeyLabs"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why should survey and CSAT data stay inside Salesforce?",
+          "acceptedAnswer": { "@type": "Answer", "text": "When responses live outside Salesforce, someone has to export, match emails to Contacts, and reconcile by hand--by which point the insight is already stale. Keeping surveys native means responses attach to the right Contact and Account record the moment they arrive, and reporting runs on the same data the rest of your team uses." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Feedback360 handle more than NPS and CSAT surveys?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Feedback360 is a 100% native survey and assessment platform. It covers NPS, CSAT, event feedback, onboarding quizzes, and time-bound mock tests with auto-evaluation and Gen AI test generation--all in the same Salesforce org, with no external servers." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do respondents need a Salesforce login to answer a Feedback360 survey?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Feedback360 supports public Experience Site hosting and guest sharing, so external respondents can answer without a login. Internal invitations go to users and Account Contacts--including bulk invites--so responses attach to the right record automatically." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<section class="cl-phero" aria-labelledby="pTitle">
+  <div class="cl-container">
+    <nav class="cl-crumb" aria-label="Breadcrumb"><a href="/blogs.html">Blogs</a><span aria-hidden="true">/</span><span>Feedback360</span></nav>
+    <h1 id="pTitle">Collect Feedback Where Your Customer Data Already Lives</h1>
+    <p class="cl-phero__sub">A survey tool that doesn't know who your customer is turns insight into archaeology. Feedback360 runs surveys, assessments, and mock tests natively inside Salesforce--with every response on the record.</p>
+
+    <div class="cl-meta"><span class="cl-tag cl-tag--feedback">Feedback360</span><span class="cl-tag cl-tag--industry">Customer Feedback</span><span class="cl-read">6 min read</span></div>
+  </div>
+</section>
+
+<!-- HERO COVER IMAGE PLACEHOLDER (1200x630 recommended) -->
+<div class="cl-cover">
+  <img src="/assets/img/Blogs/feedback360-native-surveys.png" alt="Feedback360 survey and response records inside Salesforce linked to Contact and Account records" />
+</div>
+
+<section class="cl-section" aria-label="Article">
+  <div class="cl-container">
+    <article class="cl-article">
+      <p>Your team sends a quarterly NPS survey from a standalone tool. Responses come back as a CSV. Someone matches emails to Contacts by hand, and by the time the report is ready, two accounts have already churned. The score is a number with no account history behind it.</p>
+      <p>Feedback is only useful if it reaches the person who can act on it while the customer is still listening. A low CSAT that lands in a spreadsheet next week isn't an alert, it's an autopsy. The hours spent exporting, matching, and reconciling are real, and the insight you get at the end is already out of date.</p>
+      <aside class="cl-callout"><p>One platform covers NPS, CSAT, event feedback, and testing--and all the data stays queryable in Salesforce.</p></aside>
+
+      <!-- OPTIONAL: YOUTUBE DEMO EMBED (Uncomment and replace VIDEO_ID once uploaded)-->
+      <div class="cl-vframe">
+        <iframe src="https://www.youtube.com/embed/ZHjsdNv2B_U" title="Feedback360 Demo: Native Salesforce Surveys, Assessments, and Mock Tests" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+
+      <h2>Why the Usual Tools Struggle</h2>
+      <p>Each common workaround adds a vendor, a data copy, and a compliance question--and none of them lets you ask "show me every detractor on accounts above a certain size" without an export.</p>
+      <ul>
+        <li><strong>General survey platforms.</strong> They keep responses outside Salesforce. Matching responders to records needs integration, field mapping, and constant maintenance. Duplicate emails and mismatched contacts silently corrupt the data.</li>
+        <li><strong>Embedded forms and Flow screens.</strong> They handle one question well, but not branching, templates, scoring, or reminders. They also make every survey a build project.</li>
+        <li><strong>Assessment and testing tools.</strong> For training, onboarding, or education, they add yet another login and license--along with another privacy review.</li>
+        <li><strong>Manual follow-up.</strong> Invitations, reminders, and reporting are done by hand, so response rates depend on who remembered.</li>
+      </ul>
+
+      <h2>The Paradigm Shift: Surveys as Native Records</h2>
+      <p><strong>Feedback360</strong> is a 100% native survey and assessment platform. Surveys, questions, invitations, and responses are Salesforce records in your org--with no external servers, no data copies, and no vendor to review.</p>
+
+      <!-- SCREENSHOT 1: Feedback360 Survey Builder -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/feedback360-survey-builder.png" alt="Feedback360 survey builder in Salesforce with question manager, templates, and dynamic question logic" loading="lazy" />
+        <figcaption>Build surveys from templates, manage questions in one place, and route responders with nested if/then logic.</figcaption>
+      </figure>
+
+      <h2>From Problem to Native Capability to Business Impact</h2>
+      <div class="cl-table-wrap">
+        <table class="cl-table">
+          <thead>
+            <tr><th scope="col">The Problem</th><th scope="col">Native Capability</th><th scope="col">Business Impact</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Slow survey creation</th><td>Survey Templates, a Question Manager, and AI-generated surveys</td><td>Faster setup and consistent formats</td></tr>
+            <tr><th scope="row">One-size-fits-all questions</th><td>Dynamic question logic with nested if/then routing</td><td>Shorter surveys and better answers</td></tr>
+            <tr><th scope="row">Disconnected responders</th><td>Invitations to internal users and Account Contacts, including bulk invites</td><td>Responses attach to the right record</td></tr>
+            <tr><th scope="row">Low response rates</th><td>Survey Reminders at configurable intervals</td><td>Fewer manual nudges</td></tr>
+            <tr><th scope="row">External respondents</th><td>Public Experience Site hosting and guest sharing</td><td>No login for the person answering</td></tr>
+            <tr><th scope="row">Skills and readiness</th><td>Time-bound mock tests, auto-evaluation, and Gen AI test generation</td><td>Assessments live in the same platform</td></tr>
+            <tr><th scope="row">Visibility</th><td>Dashboards (Executive Overview, Assessments, Operations) and a Health Check with 25 checks</td><td>Admins can see what's working and what's misconfigured</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cl-note"><strong>Key takeaway:</strong> one platform covers NPS, CSAT, event feedback, and testing--and all the data stays queryable in Salesforce.</p>
+
+      <h2>A Before-and-After Walkthrough</h2>
+      <p><strong>Before.</strong> Customer Success exports Contacts to a survey tool and sends invitations. Two weeks later they import responses, and a score drop goes unnoticed. Another team runs onboarding quizzes in a different tool.</p>
+      <p><strong>After.</strong> A CS manager picks a Survey Template and applies the org theme. They select an Account, tick its Contacts, and create Survey Invitations in bulk--then schedule a reminder. Respondents answer on a public site, and conditional logic routes detractors to a follow-up question. Responses land on the record immediately, and the Operations dashboard updates. The same team runs an onboarding mock test in the same app, which scores itself.</p>
+
+      <!-- SCREENSHOT 2: Feedback360 Bulk Invitations -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/feedback360-bulk-invitations.png" alt="Feedback360 bulk survey invitations from Account Contacts in Salesforce with scheduled reminders" loading="lazy" />
+        <figcaption>Bulk invites from Account Contacts--responses attach to the right record, and reminders schedule themselves.</figcaption>
+      </figure>
+
+      <h2>Standalone Survey Tools Compared with Feedback360</h2>
+      <div class="cl-table-wrap">
+        <table class="cl-table">
+          <thead>
+            <tr><th scope="col">Area</th><th scope="col">The Old Way</th><th scope="col">The CodeyLabs Native Way</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Response data</th><td>Exported and matched</td><td>Linked to Salesforce records</td></tr>
+            <tr><th scope="row">Invitations</th><td>Manual lists</td><td>Bulk from Account Contacts</td></tr>
+            <tr><th scope="row">Reminders</th><td>Remembered</td><td>Scheduled</td></tr>
+            <tr><th scope="row">Assessments</th><td>Separate tool</td><td>Mock tests in the same app</td></tr>
+            <tr><th scope="row">Reporting</th><td>Another dashboard</td><td>Native dashboards and reports</td></tr>
+            <tr><th scope="row">Compliance</th><td>Vendor review</td><td>Data stays in your org</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SCREENSHOT 3: Feedback360 Operations Dashboard -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/feedback360-operations-dashboard.png" alt="Feedback360 Operations dashboard in Salesforce showing survey health, response rates, and assessment scores" loading="lazy" />
+        <figcaption>Executive, Assessments, and Operations dashboards--all on the same Salesforce data your teams already trust.</figcaption>
+      </figure>
+
+      <h2>The Bottom Line</h2>
+      <p>Your feedback process depends on who you ask, how often, and what you do with the answer. Those details decide whether a tool actually fits. What doesn't change is the arithmetic: the longer feedback sits outside Salesforce, the less it can influence the outcome.</p>
+      <p><strong>Feedback360</strong> closes that gap by keeping surveys, invitations, responses, and assessments on the same records your CS, Sales, and Enablement teams already work from--100% natively, with no external servers and no data copies.</p>
+      <p>If you'd like to see how Feedback360 would work in your org, tell us about your current survey setup and what you'd like to learn from it. Our architects will walk you through the options.</p>
+    </article>
+    <aside class="cl-author">
+      <span class="cl-author__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+      <div><p>Written by the CodeyLabs Team</p><p>Discover how Feedback360 keeps surveys and assessments inside Salesforce. <a href="https://www.linkedin.com/company/codeylabs" target="_blank">Follow CodeyLabs</a> on LinkedIn, or reach out at <a href="mailto:info@codeylabs.com">info@codeylabs.com</a>.</p></div>
+    </aside>
+    <div class="cl-share"><span>Share:</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.codeylabs.com/blogfeedback360native.html" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:?subject=Collect%20Feedback%20Where%20Your%20Customer%20Data%20Already%20Lives&amp;body=https://www.codeylabs.com/blogfeedback360native.html">Email</a></div>
+  </div>
+</section>
+
+<section class="cl-section cl-section--tight" aria-labelledby="ctaT">
+  <div class="cl-container">
+    <div class="cl-pcta">
+      <div><h2 id="ctaT">Ready to move feedback onto the record?</h2><p>Email <a href="mailto:info@codeylabs.com" style="color:var(--cl-ink);font-weight:700;text-decoration:underline">info@codeylabs.com</a> with a short note on your current survey setup and what you'd like to learn from it. Our architects will show you how Feedback360 would work in your org.</p></div>
+      <div class="cl-pcta__actions"><a class="cl-btn cl-btn--dark" href="mailto:info@codeylabs.com?subject=Feedback360%20Fit%20for%20Our%20Survey%20Setup">Email info@codeylabs.com</a><a class="cl-btn cl-btn--ghost" href="/blogs.html">All articles</a></div>
+    </div>
+  </div>
+</section>
+<script>document.querySelectorAll('.cl-reveal').forEach(function(el){el.classList.add('is-in');});</script>

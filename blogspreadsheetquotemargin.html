@@ -1,0 +1,280 @@
+---
+layout: default
+pagename: blogspreadsheetquotemargin.html
+title: Your Spreadsheet Quote Is Quietly Eating Your Margin | CodeyLabs
+description: A services quote scoped in a spreadsheet, rebuilt in a timeline, and retyped into a SOW leaks margin between every step. See how QuoteX keeps the estimate, rates, and margin inside Salesforce.
+ogtitle: Your Spreadsheet Quote Is Quietly Eating Your Margin | CodeyLabs
+ogdescription: A services quote scoped in a spreadsheet, rebuilt in a timeline, and retyped into a SOW leaks margin between every step. See how QuoteX keeps the estimate, rates, and margin inside Salesforce.
+ogimage: https://www.codeylabs.com/assets/img/Blogs/spreadsheet-quote-margin-quotex.png
+canonical: https://www.codeylabs.com/blogspreadsheetquotemargin.html
+keywords: services quoting, fixed-fee margin, QuoteX, Salesforce services CPQ, CPQ alternative, spreadsheet quoting, scope library, rate card, SOW generator, CodeyLabs
+---
+
+<style id="cl-blog-post-styles">
+/* Self-contained styles for CodeyLabs blog posts (uses variables, header, footer and .cl-btn from base styles.css) */
+[hidden]{display:none!important}
+.cl-arrow{display:inline-block;margin-left:6px;transition:transform .2s}
+.cl-btn:hover .cl-arrow,a:hover>.cl-arrow{transform:translateX(4px)}
+.cl-section--tight{padding:56px 0}
+.cl-phero{padding:56px 0 52px;text-align:center;background:radial-gradient(800px 360px at 85% -25%,rgba(255,206,49,.38),transparent 60%),radial-gradient(640px 320px at 0% 0%,rgba(13,157,218,.16),transparent 60%),linear-gradient(180deg,#fff 0%,var(--cl-soft) 100%);border-bottom:1px solid var(--cl-line)}
+.cl-crumb{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--cl-muted);margin-bottom:22px}
+.cl-crumb a{color:var(--cl-blue-d)!important}
+.cl-crumb a:hover{text-decoration:underline!important}
+.cl-crumb span[aria-hidden]{opacity:.5}
+.cl-phero h1{font-size:clamp(28px,4.2vw,48px);line-height:1.12;letter-spacing:-.025em;font-weight:800;color:var(--cl-ink);margin:0 auto 22px;max-width:900px}
+.cl-phero__sub{font-size:clamp(17px,2vw,20px);color:var(--cl-muted);max-width:760px;margin:-6px auto 22px}
+.cl-meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px}
+.cl-tag{font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--cl-soft);color:var(--cl-text);border:1px solid var(--cl-line)}
+.cl-tag--quotex{background:var(--cl-yellow-l);color:#7a5a00;border-color:#FFE7A1}
+.cl-tag--industry{background:rgba(13,157,218,.1);color:var(--cl-blue-d);border-color:rgba(13,157,218,.25)}
+.cl-tag--auto{background:#EEF1FF;color:#3b4bd1;border-color:#D7DCFF}
+.cl-read{font-size:14px;color:var(--cl-muted);font-weight:500}
+
+.cl-cover{max-width:960px;margin:-1px auto 0;padding:0 24px}
+.cl-cover img{display:block;width:100%;height:auto;max-height:480px;object-fit:cover;border-radius:24px;box-shadow:var(--cl-shadow-lg);border:6px solid #fff;margin-top:40px}
+
+.cl-article{max-width:760px;margin:0 auto;font-size:18.5px;line-height:1.85;color:var(--cl-text)}
+.cl-article p{margin:0 0 24px}
+.cl-article > p:first-child{font-size:21px;line-height:1.7;color:var(--cl-ink);font-weight:500}
+.cl-article strong,.cl-article b{color:var(--cl-ink)}
+.cl-article a{color:var(--cl-blue-d);text-decoration:underline}
+.cl-article h2{font-size:clamp(24px,3vw,32px);line-height:1.25;letter-spacing:-.015em;font-weight:800;color:var(--cl-ink);margin:52px 0 18px;padding-top:6px}
+.cl-article ul{list-style:none;margin:0 0 26px;padding:0}
+.cl-article ul li{position:relative;padding-left:32px;margin-bottom:14px}
+.cl-article ul li::before{content:"";position:absolute;left:0;top:8px;width:18px;height:18px;border-radius:50%;background:var(--cl-yellow-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1220' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat}
+.cl-callout{margin:36px 0;padding:26px 30px;background:var(--cl-yellow-l);border-left:5px solid var(--cl-yellow);border-radius:0 18px 18px 0}
+.cl-callout p{margin:0;font-size:20px;line-height:1.6;font-weight:600;color:var(--cl-ink)}
+
+/* In-article QuoteX screenshot figures */
+.cl-figure{margin:34px 0 38px;background:#fff;border:1px solid var(--cl-line);border-radius:20px;padding:12px;box-shadow:var(--cl-shadow-md)}
+.cl-figure img{display:block;width:100%;height:auto;border-radius:12px}
+.cl-figure figcaption{margin-top:12px;padding:0 6px 4px;font-size:14.5px;line-height:1.5;color:var(--cl-muted);text-align:center}
+
+/* video frames: fixed 16:9 box, independent of any grid */
+.cl-vframe{position:relative!important;display:block!important;width:100%!important;height:0!important;padding:0 0 56.25% 0!important;margin:36px 0!important;border:0!important;border-radius:20px!important;overflow:hidden!important;background:#000!important;box-shadow:var(--cl-shadow-lg)!important}
+.cl-vframe iframe{position:absolute!important;top:0!important;left:0!important;width:100%!important;height:100%!important;border:0!important;display:block!important;visibility:visible!important;opacity:1!important}
+
+.cl-author{max-width:760px;margin:56px auto 0;display:flex;gap:20px;align-items:center;background:var(--cl-soft);border:1px solid var(--cl-line);border-radius:22px;padding:26px 30px}
+.cl-author__ic{flex:none;width:56px;height:56px;border-radius:50%;background:var(--cl-yellow);display:grid;place-items:center;color:var(--cl-ink)}
+.cl-author__ic svg{width:26px;height:26px}
+.cl-author p{margin:0;font-size:16px;line-height:1.6}
+.cl-author p:first-child{font-weight:800;color:var(--cl-ink);font-size:17px;margin-bottom:4px}
+.cl-author a{color:var(--cl-blue-d);font-weight:600;text-decoration:underline}
+.cl-share{max-width:760px;margin:22px auto 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cl-share span{font-weight:700;color:var(--cl-ink)}
+.cl-share a{font-size:14px;font-weight:600;color:var(--cl-text);background:#fff;border:1.5px solid var(--cl-line);border-radius:999px;padding:8px 16px;transition:border-color .2s,color .2s}
+.cl-share a:hover{border-color:var(--cl-ink);color:var(--cl-ink)}
+
+.cl-head--center{text-align:center}
+.cl-bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cl-bcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--cl-line);border-radius:22px;padding:26px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.cl-bcard:hover{transform:translateY(-5px);box-shadow:var(--cl-shadow-md)}
+.cl-bcard .cl-meta{justify-content:flex-start;margin-bottom:12px}
+.cl-bcard h3{font-size:19px;line-height:1.3;font-weight:800;letter-spacing:-.01em;margin:0 0 10px}
+.cl-bcard h3 a{color:var(--cl-ink)}
+.cl-bcard h3 a:hover{color:var(--cl-blue-d)}
+.cl-bcard p{flex:1;margin:0 0 16px;font-size:15.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cl-readmore{font-weight:700;color:var(--cl-blue-d)!important;align-self:flex-start}
+
+.cl-pcta{display:flex;align-items:center;justify-content:space-between;gap:32px;border-radius:32px;padding:46px 52px;background:linear-gradient(135deg,var(--cl-yellow),#FFE07A)}
+.cl-pcta h2{font-size:clamp(24px,3vw,34px);font-weight:800;color:var(--cl-ink);margin:0 0 6px;letter-spacing:-.015em}
+.cl-pcta p{margin:0;color:var(--cl-ink);max-width:560px}
+.cl-pcta__actions{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:960px){.cl-bgrid{grid-template-columns:1fr}.cl-pcta{flex-direction:column;align-items:flex-start;padding:34px 26px}}
+@media (max-width:600px){
+  .cl-article{font-size:17.5px}.cl-article > p:first-child{font-size:19px}
+  .cl-callout{padding:20px 20px}.cl-callout p{font-size:18px}
+  .cl-author{flex-direction:column;align-items:flex-start;padding:22px}
+  .cl-cover{padding:0 16px}.cl-cover img{border-width:4px;margin-top:28px}
+  .cl-figure{padding:8px;border-radius:16px}
+}
+@media (prefers-reduced-motion:reduce){.cl-bcard{transition:none}}
+.cl-reveal{opacity:1;transform:none}
+/* comparison table */
+.cl-table-wrap{overflow-x:auto;margin:30px 0 36px;border:1px solid var(--cl-line);border-radius:18px;background:#fff}
+.cl-table{width:100%;min-width:640px;border-collapse:collapse;font-size:15.5px;line-height:1.55}
+.cl-table th,.cl-table td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--cl-line)}
+.cl-table thead th{background:var(--cl-soft);color:var(--cl-ink);font-weight:800;font-size:15px}
+.cl-table tbody th{color:var(--cl-ink);font-weight:700;width:22%}
+.cl-table tbody tr:last-child th,.cl-table tbody tr:last-child td{border-bottom:0}
+.cl-table td:nth-child(2){background:rgba(255,206,49,.12)}
+.cl-note{font-size:15px!important;line-height:1.65!important;color:var(--cl-muted)!important;font-weight:400!important}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Your Spreadsheet Quote Is Quietly Eating Your Margin",
+      "description": "A services quote scoped in a spreadsheet, rebuilt in a timeline, and retyped into a SOW leaks margin between every step. See how QuoteX keeps the estimate, rates, and margin inside Salesforce.",
+      "image": "https://www.codeylabs.com/assets/img/Blogs/spreadsheet-quote-margin-quotex.png",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "mainEntityOfPage": "https://www.codeylabs.com/blogspreadsheetquotemargin.html",
+      "author": { "@type": "Person", "name": "Rahul Jain" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "CodeyLabs",
+        "url": "https://www.codeylabs.com",
+        "logo": { "@type": "ImageObject", "url": "https://www.codeylabs.com/assets/img/codeylabs_logo.svg" },
+        "sameAs": [
+          "https://www.linkedin.com/company/codeylabs",
+          "https://www.youtube.com/@CodeyLabs"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does spreadsheet quoting lose margin in services deals?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Every re-entry between the estimate, timeline, rate card, and SOW is a fork that can drift from the original. A missed role rate or unnoticed discount doesn't appear as an error--it shows up months later as a delivery team working for free." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is QuoteX different from product-centric CPQ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Product-centric CPQ is built for SKUs and price books. Services deals need phases, roles, weeks, blended rates, and risk buffers. QuoteX models the timeline as the quote--so scope, resourcing, rate cards, and margin all stay connected inside Salesforce." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does QuoteX require external servers or connected apps?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. QuoteX runs 100% inside your Salesforce org. There are no external servers and no connected apps--data, audit history, and permission sets all stay native, so your existing flows, reports, and admins already work with it." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<section class="cl-phero" aria-labelledby="pTitle">
+  <div class="cl-container">
+    <nav class="cl-crumb" aria-label="Breadcrumb"><a href="/blogs.html">Blogs</a><span aria-hidden="true">/</span><span>QuoteX</span></nav>
+    <h1 id="pTitle">Your Spreadsheet Quote Is Quietly Eating Your Margin</h1>
+    <p class="cl-phero__sub">The estimate, the timeline, the rate card, and the SOW should be one connected flow. When they're four separate artifacts, your margin leaks between every step--and you won't see it until delivery.</p>
+
+    <div class="cl-meta"><span class="cl-tag cl-tag--quotex">QuoteX</span><span class="cl-tag cl-tag--industry">Services Quoting</span><span class="cl-read">7 min read</span></div>
+  </div>
+</section>
+
+<!-- HERO COVER IMAGE PLACEHOLDER (1200x630 recommended) -->
+<div class="cl-cover">
+  <img src="/assets/img/Blogs/spreadsheet-quote-margin-quotex.png" alt="QuoteX Salesforce services quote showing timeline, rate card, and margin summary in a single view" />
+</div>
+
+<section class="cl-section" aria-label="Article">
+  <div class="cl-container">
+    <article class="cl-article">
+      <p>A solution architect scopes a project in a spreadsheet on Monday. A sales engineer rebuilds it as a timeline on Wednesday. Finance re-checks rates on Thursday, and someone retypes everything into a SOW on Friday. By then the opportunity has moved, a rate has changed, and nobody can say which version is current.</p>
+      <p>The hidden cost isn't the hours spent estimating. It's the margin. A few points of unnoticed discount or a missed role rate never show up as an error. They show up months later as a delivery team working for free. Add the days a deal sits waiting for a quote, and the spreadsheet starts to look very expensive.</p>
+      <aside class="cl-callout"><p>Most services firms can't say how much revenue slips between the estimate and the invoice--which is exactly why it keeps happening.</p></aside>
+
+      <!-- OPTIONAL: YOUTUBE DEMO EMBED (Uncomment and replace VIDEO_ID once uploaded)-->
+      <div class="cl-vframe">
+        <iframe src="https://www.youtube.com/embed/SSeFRYBx6hY" title="QuoteX Demo: Native Salesforce Service Quoting and CPQ" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+
+      <h2>Why the Usual Patches Don't Hold</h2>
+      <p>Most teams respond in one of three ways, and each has a ceiling.</p>
+      <ul>
+        <li><strong>Better spreadsheets.</strong> They still have no link to the opportunity, no audit trail, and no shared rate card. Every copy is a fork, and every fork is a chance to quote a stale rate.</li>
+        <li><strong>Product-centric CPQ.</strong> These tools are built for SKUs and price books. Services need phases, roles, weeks, blended rates, and risk buffers. Teams end up forcing a timeline into a quote line, then maintaining the workaround.</li>
+        <li><strong>Custom Apex and flows.</strong> They work until the first staffing-rule change. Then one person maintains the logic and nobody else dares touch it. Roll-ups that quietly stop updating are a classic symptom.</li>
+      </ul>
+      <p>Each option adds technical debt, a second source of truth, or extra licensing. None connects the scope to the margin, and none gives finance and delivery the same numbers the seller used.</p>
+
+      <h2>The Paradigm Shift: Estimate Where the Deal Lives</h2>
+      <p><strong>QuoteX</strong> is a Salesforce-native service quoting and CPQ accelerator. It runs 100% inside your org: no external servers, no connected apps, and data and audit history stay in Salesforce.</p>
+
+      <!-- SCREENSHOT 1: QuoteX Financial Summary + Timeline -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/quotex-timeline-financial-summary.png" alt="QuoteX Salesforce record showing timeline, rate card, net fees, and as-sold margin in one view" loading="lazy" />
+        <figcaption>The quote, the timeline, and the margin live on the same Salesforce record--so everyone sees the same numbers.</figcaption>
+      </figure>
+
+      <h2>From Problem to Native Capability to Business Impact</h2>
+      <div class="cl-table-wrap">
+        <table class="cl-table">
+          <thead>
+            <tr><th scope="col">The Problem</th><th scope="col">Native Capability</th><th scope="col">Business Impact</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Scopes rebuilt every time</th><td>Scope Libraries, Library Scope Promotion, and bulk spreadsheet import</td><td>Faster, consistent scoping from vetted items</td></tr>
+            <tr><th scope="row">Hand-built timelines</th><td>Timeline Libraries, Smart Timeline Builder, and Resourcing Plan Templates with risk %</td><td>Role and effort allocation starts from your own rules, not memory</td></tr>
+            <tr><th scope="row">Rate drift</th><td>Rate Cards with currency matching, Refresh Rate Card, and negotiated customer rates</td><td>Pricing stays consistent, and mid-deal updates are applied deliberately</td></tr>
+            <tr><th scope="row">Discount confusion</th><td>Three discount models (Timeline Level Only, Resource Level, Both Levels)</td><td>Everyone knows how a discount is calculated</td></tr>
+            <tr><th scope="row">Invisible margin</th><td>Financial Summary, Net Fees, and As Sold Margin</td><td>You see margin before the quote leaves</td></tr>
+            <tr><th scope="row">Retyped SOWs</th><td>Document Templates and the Advanced SOW Generator</td><td>The SOW comes from the approved timeline</td></tr>
+            <tr><th scope="row">Delivery handoff</th><td>Integrations for Certinia, KLIENT, Mission Control, Cloud Coach PSA, plus Sync Resource Requests</td><td>Delivery inherits the sold plan</td></tr>
+            <tr><th scope="row">Leadership visibility</th><td>Native Salesforce dashboards, Health Check, and CRM Analytics embedding</td><td>Forecasting uses the same data as quoting</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cl-note"><strong>Key takeaway:</strong> because everything is native, permission sets, flows, and reports work with it directly. Your Salesforce limits still apply, and your admins already know how to manage them.</p>
+
+      <h2>A Before-and-After Walkthrough</h2>
+      <p><strong>Before.</strong> An opportunity reaches Proposal. The presales lead emails a spreadsheet, and the SME adds roles from memory. Finance asks which rate card was used, and nobody is sure. The SOW is retyped in Word, and delivery rebuilds the plan in the PSA tool.</p>
+      <p><strong>After.</strong> The rep submits a Quote Request on the opportunity. The SME builds scope from the Scope Library or bulk-imports it from a spreadsheet. A timeline comes from a library template, and a Resourcing Plan Template fills in role effort with risk %. Rate Cards price it, and the header shows net fees and margin as you edit. A reviewer checks a flagged scope row, and the SOW is generated from the Document Template. On close, resource requests sync to the PSA.</p>
+
+      <!-- SCREENSHOT 2: QuoteX Scope Library -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/quotex-scope-library.png" alt="QuoteX Scope Library in Salesforce with reusable scoped items and bulk import" loading="lazy" />
+        <figcaption>Scope from vetted library items--or bulk-import an existing spreadsheet--instead of rebuilding every deal.</figcaption>
+      </figure>
+
+      <h2>Spreadsheet Quoting Compared with QuoteX</h2>
+      <div class="cl-table-wrap">
+        <table class="cl-table">
+          <thead>
+            <tr><th scope="col">Area</th><th scope="col">The Old Way</th><th scope="col">The CodeyLabs Native Way</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Scope</th><td>Rebuilt per deal</td><td>Reusable Scope Library</td></tr>
+            <tr><th scope="row">Pricing</th><td>Pasted rates</td><td>Governed Rate Cards</td></tr>
+            <tr><th scope="row">Margin</th><td>Checked after the fact</td><td>Visible while quoting</td></tr>
+            <tr><th scope="row">SOW</th><td>Retyped</td><td>Generated from the approved timeline</td></tr>
+            <tr><th scope="row">Delivery handoff</th><td>Email and re-entry</td><td>PSA sync and resource requests</td></tr>
+            <tr><th scope="row">Data location</th><td>Files and inboxes</td><td>Inside Salesforce</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SCREENSHOT 3: QuoteX SOW Generator -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/quotex-sow-generator.png" alt="QuoteX Advanced SOW Generator producing a statement of work from the approved Salesforce timeline" loading="lazy" />
+        <figcaption>The SOW is generated from the approved timeline--not retyped in Word by whoever has the file open.</figcaption>
+      </figure>
+
+      <h2>The Bottom Line</h2>
+      <p>Every org handles scoping, rates, and handoff a little differently, and yours won't match anyone's template. What doesn't change is the arithmetic: the more times a quote is copied, rebuilt, or retyped, the more margin slips out between the estimate and the invoice.</p>
+      <p><strong>QuoteX</strong> closes that gap by keeping the quote, timeline, rate card, margin, and SOW connected inside Salesforce--100% natively, with no external servers, no connected apps, and no second source of truth.</p>
+      <p>If you're losing margin between the estimate and the SOW, that's the conversation worth having. Tell us what you quote in--spreadsheet, CPQ, or a custom build--and where deals stall. Our architects will walk you through how QuoteX would fit your org, with no pressure and no pitch deck.</p>
+    </article>
+    <aside class="cl-author">
+      <span class="cl-author__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+      <div><p>Written by the CodeyLabs Team</p><p>Discover how QuoteX keeps services quotes profitable from scope to SOW. <a href="https://www.linkedin.com/company/codeylabs" target="_blank">Follow CodeyLabs</a> on LinkedIn, or reach out at <a href="mailto:info@codeylabs.com">info@codeylabs.com</a>.</p></div>
+    </aside>
+    <div class="cl-share"><span>Share:</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.codeylabs.com/blogspreadsheetquotemargin.html" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:?subject=Your%20Spreadsheet%20Quote%20Is%20Quietly%20Eating%20Your%20Margin&amp;body=https://www.codeylabs.com/blogspreadsheetquotemargin.html">Email</a></div>
+  </div>
+</section>
+
+<section class="cl-section cl-section--soft" aria-labelledby="moreT">
+  <div class="cl-container">
+    <div class="cl-head cl-head--center"><span class="cl-eyebrow">Keep reading</span><h2 class="cl-h2" id="moreT">More from the CodeyLabs blog</h2></div>
+    <div class="cl-bgrid">
+      <article class="cl-bcard"><div class="cl-meta"><span class="cl-tag cl-tag--quotex">QuoteX</span></div><h3><a href="/blogaitokencostsquotex.html">How to Factor AI Token Spend Into Services Quotes in Salesforce</a></h3><p>When employee AI token bills hit thousands a month, AI becomes a direct project cost alongside labor. See how to model role-based expenses per period in QuoteX.</p><a class="cl-readmore" href="/blogaitokencostsquotex.html">Read More<span class="cl-arrow" aria-hidden="true">&rarr;</span></a></article>
+      <article class="cl-bcard"><div class="cl-meta"><span class="cl-tag cl-tag--quotex">QuoteX</span></div><h3><a href="/blogautomatedtimeline.html">Streamline Project Planning with Automated Timeline Creation</a></h3><p>Discover how QuoteX's automated timeline creation feature transforms project planning by saving time, increasing accuracy, and enhancing collaboration through intelligent scope-to-schedule conversion.</p><a class="cl-readmore" href="/blogautomatedtimeline.html">Read More<span class="cl-arrow" aria-hidden="true">&rarr;</span></a></article>
+      <article class="cl-bcard"><div class="cl-meta"><span class="cl-tag cl-tag--quotex">QuoteX</span></div><h3><a href="/blogscopingchallenges.html">Solving Scoping and Quoting Challenges--How QuoteX Revolutionizes Project Management</a></h3><p>Discover how QuoteX transforms project management by providing centralized scope repositories, eliminating ambiguities, optimizing resource allocation, and streamlining the entire quoting process for better outcomes.</p><a class="cl-readmore" href="/blogscopingchallenges.html">Read More<span class="cl-arrow" aria-hidden="true">&rarr;</span></a></article>
+    </div>
+  </div>
+</section>
+
+<section class="cl-section cl-section--tight" aria-labelledby="ctaT">
+  <div class="cl-container">
+    <div class="cl-pcta">
+      <div><h2 id="ctaT">Losing margin between the estimate and the SOW?</h2><p>Email <a href="mailto:info@codeylabs.com" style="color:var(--cl-ink);font-weight:700;text-decoration:underline">info@codeylabs.com</a> with a short note on your current setup. Tell us what you quote in and where deals stall--our architects will show you how QuoteX fits your org.</p></div>
+      <div class="cl-pcta__actions"><a class="cl-btn cl-btn--dark" href="mailto:info@codeylabs.com?subject=QuoteX%20Fit%20for%20Our%20Quoting%20Flow">Email info@codeylabs.com</a><a class="cl-btn cl-btn--ghost" href="/blogs.html">All articles</a></div>
+    </div>
+  </div>
+</section>
+<script>document.querySelectorAll('.cl-reveal').forEach(function(el){el.classList.add('is-in');});</script>

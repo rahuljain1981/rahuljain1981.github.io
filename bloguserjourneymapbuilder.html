@@ -1,0 +1,343 @@
+---
+layout: default
+pagename: bloguserjourneymapbuilder.html
+title: Keep Customer Journey Maps Alive Inside Salesforce | CodeyLabs
+description: Stop letting customer journey maps go stale in slide decks. User Journey Map Builder lets teams create, present and maintain journey maps directly inside Salesforce.
+ogtitle: Keep Customer Journey Maps Alive Inside Salesforce | CodeyLabs
+ogdescription: Move customer journey maps from static slides into Salesforce records. Create, visualise, edit and manage journeys with User Journey Map Builder.
+ogimage: https://www.codeylabs.com/assets/img/Blogs/user-journey-map-builder-salesforce.png
+canonical: https://www.codeylabs.com/bloguserjourneymapbuilder.html
+keywords: Salesforce journey mapping, customer journey map, Salesforce journey map builder, User Journey Map Builder, Salesforce native app, customer experience mapping, journey storyboard, CodeyLabs
+---
+
+<style id="cl-blog-post-styles">
+/* Self-contained styles for CodeyLabs blog posts (uses variables, header, footer and .cl-btn from base styles.css) */
+[hidden]{display:none!important}
+.cl-arrow{display:inline-block;margin-left:6px;transition:transform .2s}
+.cl-btn:hover .cl-arrow,a:hover>.cl-arrow{transform:translateX(4px)}
+.cl-section--tight{padding:56px 0}
+.cl-phero{padding:56px 0 52px;text-align:center;background:radial-gradient(800px 360px at 85% -25%,rgba(255,206,49,.38),transparent 60%),radial-gradient(640px 320px at 0% 0%,rgba(13,157,218,.16),transparent 60%),linear-gradient(180deg,#fff 0%,var(--cl-soft) 100%);border-bottom:1px solid var(--cl-line)}
+.cl-crumb{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--cl-muted);margin-bottom:22px}
+.cl-crumb a{color:var(--cl-blue-d)!important}
+.cl-crumb a:hover{text-decoration:underline!important}
+.cl-crumb span[aria-hidden]{opacity:.5}
+.cl-phero h1{font-size:clamp(28px,4.2vw,48px);line-height:1.12;letter-spacing:-.025em;font-weight:800;color:var(--cl-ink);margin:0 auto 22px;max-width:900px}
+.cl-phero__sub{font-size:clamp(17px,2vw,20px);color:var(--cl-muted);max-width:760px;margin:-6px auto 22px}
+.cl-meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px}
+.cl-tag{font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--cl-soft);color:var(--cl-text);border:1px solid var(--cl-line)}
+.cl-tag--quotex{background:var(--cl-yellow-l);color:#7a5a00;border-color:#FFE7A1}
+.cl-tag--industry{background:rgba(13,157,218,.1);color:var(--cl-blue-d);border-color:rgba(13,157,218,.25)}
+.cl-tag--auto{background:#EEF1FF;color:#3b4bd1;border-color:#D7DCFF}
+.cl-read{font-size:14px;color:var(--cl-muted);font-weight:500}
+
+.cl-cover{max-width:960px;margin:-1px auto 0;padding:0 24px}
+.cl-cover img{display:block;width:100%;height:auto;max-height:480px;object-fit:cover;border-radius:24px;box-shadow:var(--cl-shadow-lg);border:6px solid #fff;margin-top:40px}
+
+.cl-article{max-width:760px;margin:0 auto;font-size:18.5px;line-height:1.85;color:var(--cl-text)}
+.cl-article p{margin:0 0 24px}
+.cl-article > p:first-child{font-size:21px;line-height:1.7;color:var(--cl-ink);font-weight:500}
+.cl-article strong,.cl-article b{color:var(--cl-ink)}
+.cl-article a{color:var(--cl-blue-d);text-decoration:underline}
+.cl-article h2{font-size:clamp(24px,3vw,32px);line-height:1.25;letter-spacing:-.015em;font-weight:800;color:var(--cl-ink);margin:52px 0 18px;padding-top:6px}
+.cl-article ul{list-style:none;margin:0 0 26px;padding:0}
+.cl-article ul li{position:relative;padding-left:32px;margin-bottom:14px}
+.cl-article ul li::before{content:"";position:absolute;left:0;top:8px;width:18px;height:18px;border-radius:50%;background:var(--cl-yellow-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1220' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat}
+.cl-callout{margin:36px 0;padding:26px 30px;background:var(--cl-yellow-l);border-left:5px solid var(--cl-yellow);border-radius:0 18px 18px 0}
+.cl-callout p{margin:0;font-size:20px;line-height:1.6;font-weight:600;color:var(--cl-ink)}
+
+/* In-article screenshot figures */
+.cl-figure{margin:34px 0 38px;background:#fff;border:1px solid var(--cl-line);border-radius:20px;padding:12px;box-shadow:var(--cl-shadow-md)}
+.cl-figure img{display:block;width:100%;height:auto;border-radius:12px}
+.cl-figure figcaption{margin-top:12px;padding:0 6px 4px;font-size:14.5px;line-height:1.5;color:var(--cl-muted);text-align:center}
+
+/* video frames: fixed 16:9 box, independent of any grid */
+.cl-vframe{position:relative!important;display:block!important;width:100%!important;height:0!important;padding:0 0 56.25% 0!important;margin:36px 0!important;border:0!important;border-radius:20px!important;overflow:hidden!important;background:#000!important;box-shadow:var(--cl-shadow-lg)!important}
+.cl-vframe iframe{position:absolute!important;top:0!important;left:0!important;width:100%!important;height:100%!important;border:0!important;display:block!important;visibility:visible!important;opacity:1!important}
+
+.cl-author{max-width:760px;margin:56px auto 0;display:flex;gap:20px;align-items:center;background:var(--cl-soft);border:1px solid var(--cl-line);border-radius:22px;padding:26px 30px}
+.cl-author__ic{flex:none;width:56px;height:56px;border-radius:50%;background:var(--cl-yellow);display:grid;place-items:center;color:var(--cl-ink)}
+.cl-author__ic svg{width:26px;height:26px}
+.cl-author p{margin:0;font-size:16px;line-height:1.6}
+.cl-author p:first-child{font-weight:800;color:var(--cl-ink);font-size:17px;margin-bottom:4px}
+.cl-author a{color:var(--cl-blue-d);font-weight:600;text-decoration:underline}
+.cl-share{max-width:760px;margin:22px auto 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cl-share span{font-weight:700;color:var(--cl-ink)}
+.cl-share a{font-size:14px;font-weight:600;color:var(--cl-text);background:#fff;border:1.5px solid var(--cl-line);border-radius:999px;padding:8px 16px;transition:border-color .2s,color .2s}
+.cl-share a:hover{border-color:var(--cl-ink);color:var(--cl-ink)}
+
+.cl-head--center{text-align:center}
+.cl-bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cl-bcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--cl-line);border-radius:22px;padding:26px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.cl-bcard:hover{transform:translateY(-5px);box-shadow:var(--cl-shadow-md)}
+.cl-bcard .cl-meta{justify-content:flex-start;margin-bottom:12px}
+.cl-bcard h3{font-size:19px;line-height:1.3;font-weight:800;letter-spacing:-.01em;margin:0 0 10px}
+.cl-bcard h3 a{color:var(--cl-ink)}
+.cl-bcard h3 a:hover{color:var(--cl-blue-d)}
+.cl-bcard p{flex:1;margin:0 0 16px;font-size:15.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cl-readmore{font-weight:700;color:var(--cl-blue-d)!important;align-self:flex-start}
+
+.cl-pcta{display:flex;align-items:center;justify-content:space-between;gap:32px;border-radius:32px;padding:46px 52px;background:linear-gradient(135deg,var(--cl-yellow),#FFE07A)}
+.cl-pcta h2{font-size:clamp(24px,3vw,34px);font-weight:800;color:var(--cl-ink);margin:0 0 6px;letter-spacing:-.015em}
+.cl-pcta p{margin:0;color:var(--cl-ink);max-width:560px}
+.cl-pcta__actions{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:960px){.cl-bgrid{grid-template-columns:1fr}.cl-pcta{flex-direction:column;align-items:flex-start;padding:34px 26px}}
+@media (max-width:600px){
+  .cl-article{font-size:17.5px}.cl-article > p:first-child{font-size:19px}
+  .cl-callout{padding:20px 20px}.cl-callout p{font-size:18px}
+  .cl-author{flex-direction:column;align-items:flex-start;padding:22px}
+  .cl-cover{padding:0 16px}.cl-cover img{border-width:4px;margin-top:28px}
+  .cl-figure{padding:8px;border-radius:16px}
+}
+@media (prefers-reduced-motion:reduce){.cl-bcard{transition:none}}
+.cl-reveal{opacity:1;transform:none}
+/* comparison table */
+.cl-table-wrap{overflow-x:auto;margin:30px 0 36px;border:1px solid var(--cl-line);border-radius:18px;background:#fff}
+.cl-table{width:100%;min-width:640px;border-collapse:collapse;font-size:15.5px;line-height:1.55}
+.cl-table th,.cl-table td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--cl-line)}
+.cl-table thead th{background:var(--cl-soft);color:var(--cl-ink);font-weight:800;font-size:15px}
+.cl-table tbody th{color:var(--cl-ink);font-weight:700;width:22%}
+.cl-table tbody tr:last-child th,.cl-table tbody tr:last-child td{border-bottom:0}
+.cl-table td:nth-child(2){background:rgba(255,206,49,.12)}
+.cl-note{font-size:15px!important;line-height:1.65!important;color:var(--cl-muted)!important;font-weight:400!important}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Keep Customer Journey Maps Alive Inside Salesforce",
+      "description": "Stop letting customer journey maps go stale in slide decks. User Journey Map Builder lets teams create, present and maintain journey maps directly inside Salesforce.",
+      "image": "https://www.codeylabs.com/assets/img/Blogs/user-journey-map-builder-salesforce.png",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "mainEntityOfPage": "https://www.codeylabs.com/bloguserjourneymapbuilder.html",
+      "author": { "@type": "Person", "name": "Rahul Jain" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "CodeyLabs",
+        "url": "https://www.codeylabs.com",
+        "logo": { "@type": "ImageObject", "url": "https://www.codeylabs.com/assets/img/codeylabs_logo.svg" },
+        "sameAs": [
+          "https://www.linkedin.com/company/codeylabs",
+          "https://www.youtube.com/@CodeyLabs"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is User Journey Map Builder?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "User Journey Map Builder is a Salesforce-native interface for designing, visualising and managing customer journeys. It uses Journey Map records and visual components that can be configured on Salesforce record pages."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can teams edit and present journey maps inside Salesforce?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The Journey Storyboard component provides a Read mode for presenting and an Edit mode for adding, editing, reordering, duplicating and deleting phases."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can access to journey maps be controlled?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The Permissions Guide explains the object, field and sharing access required for each action. Journey Map Builder Admin, Viewer and Editor permission sets support different access needs."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<section class="cl-phero" aria-labelledby="pTitle">
+  <div class="cl-container">
+    <nav class="cl-crumb" aria-label="Breadcrumb"><a href="/blogs.html">Blogs</a><span aria-hidden="true">/</span><span>User Journey Map Builder</span></nav>
+    <h1 id="pTitle">Keep Customer Journey Maps Alive Inside Salesforce</h1>
+    <p class="cl-phero__sub">Move beyond static workshop slides. Create, present and maintain customer journey maps where your customer data already lives.</p>
+    <div class="cl-meta"><span class="cl-tag cl-tag--industry">User Journey Map Builder</span><span class="cl-tag cl-tag--auto">Salesforce Native</span><span class="cl-read">5 min read</span></div>
+  </div>
+</section>
+
+<!-- HERO COVER IMAGE PLACEHOLDER (1200x630 recommended) -->
+<div class="cl-cover">
+  <img src="/assets/img/Blogs/user-journey-map-builder-salesforce.png" alt="User Journey Map Builder showing customer journey stages inside Salesforce" />
+</div>
+
+<section class="cl-section" aria-label="Article">
+  <div class="cl-container">
+    <article class="cl-article">
+
+      <p>A cross-functional team spends a full day mapping the customer journey on sticky notes. Everyone leaves energised. The photo goes into a slide deck, the deck goes into email, and within six months the process has changed.</p>
+
+      <p>Nobody can find the latest version. Three people have edited their own copies. The original workshop had everyone aligned, but the journey map is no longer part of how the team works.</p>
+
+      <p>A journey map that is not maintained becomes a decorative artefact. The real cost is not the workshop day. It is every decision made afterwards against a picture that no longer matches how customers experience your organisation.</p>
+
+      <p>Teams fix the pain points they remember, not necessarily the ones that exist today. And the people who attended the workshop eventually move on.</p>
+
+      <aside class="cl-callout"><p>A customer journey map should not expire after the workshop. It should remain editable, visible and useful as your customer experience changes.</p></aside>
+
+      <h2>Why Standard Workarounds Fall Short</h2>
+
+      <p>Whiteboards and design tools are excellent for workshops. They help teams brainstorm, discuss experiences and organise ideas visually. The problem starts after the workshop.</p>
+
+      <ul>
+        <li><strong>Whiteboard and design tools:</strong> They are separate from your CRM. Keeping journey maps updated means another login and another habit. Those habits rarely survive a busy quarter.</li>
+        <li><strong>Slide decks:</strong> A presentation is a snapshot. It cannot easily be filtered, reported on or maintained as a living record. Each new version is another copy, and access control is limited to whoever holds the file.</li>
+        <li><strong>Custom Salesforce objects:</strong> You can model a journey in Salesforce, but designing the data structure takes effort. Default page layouts do not necessarily present journey phases in a useful visual format.</li>
+        <li><strong>Spreadsheets:</strong> They can hold journey information, but the flow gets lost. Nobody sees the journey at a glance, so nobody consistently uses it.</li>
+      </ul>
+
+      <p>The underlying issue is ownership. Without a home in the systems people already use, journey mapping depends on one enthusiastic facilitator to keep everything current.</p>
+
+      <h2>The Paradigm Shift: Journeys as Salesforce Records</h2>
+
+      <p><strong>User Journey Map Builder (JMB)</strong> is a simple, user-friendly interface for designing, visualising and managing customer journeys on the Salesforce platform.</p>
+
+      <p>It is native to your Salesforce org, with no external servers and no data leaving Salesforce. Journey maps become records your team can maintain, rather than files that need to be recreated and redistributed.</p>
+
+      <!-- SCREENSHOT 1: Journey Map Table component on Salesforce record page -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/jmb-journey-map-table.png" alt="User Journey Map Builder Journey Map Table component displaying journey phases on a Salesforce record page" loading="lazy" />
+        <figcaption>The Journey Map Table component displays structured journey stages directly on a Salesforce record page.</figcaption>
+      </figure>
+
+      <h2>From Static Maps to a Living Journey</h2>
+
+      <p>User Journey Map Builder brings together the records, visual components and access controls needed to keep journey maps useful after the workshop.</p>
+
+      <ul>
+        <li><strong>Static maps:</strong> Journey Map records and a Journey Map Table component can be added to a Salesforce record page using App Builder. A configurable Palette Color and responsive behaviour help present structured stages clearly.</li>
+        <li><strong>Hard-to-tell stories:</strong> The Journey Storyboard component provides a Read mode for presenting and an Edit mode for managing phases. Teams can add, edit, reorder, duplicate and delete phases in the same place.</li>
+        <li><strong>Unclear access:</strong> A Permissions Guide explains the object, field and sharing access each action needs. The Journey Map Builder Admin permission set and optional Viewer and Editor sets help control who can read or edit.</li>
+        <li><strong>Shared context:</strong> Journey maps sit inside your Salesforce org, alongside accounts, Cases and opportunities. Teams can refer to journey information while working with the customer data already in Salesforce.</li>
+        <li><strong>Easy rollout:</strong> An admin configures the components in Lightning App Builder. No custom development is required for the component setup.</li>
+        <li><strong>Self-service fixes:</strong> Troubleshooting guidance covers phases, emojis and layout issues, helping admins resolve common configuration questions.</li>
+      </ul>
+
+      <!-- SCREENSHOT 2: Storyboard Read mode -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/jmb-storyboard-read-mode.png" alt="User Journey Map Builder Storyboard Read mode presenting customer journey phases" loading="lazy" />
+        <figcaption>Storyboard Read mode gives the team a clear view of the journey for reviews and presentations.</figcaption>
+      </figure>
+
+      <!-- SCREENSHOT 3: Storyboard Edit mode -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/jmb-storyboard-edit-mode.png" alt="User Journey Map Builder Storyboard Edit mode with controls to add, edit, reorder and duplicate journey phases" loading="lazy" />
+        <figcaption>Switch to Edit mode to add, edit, reorder, duplicate or delete journey phases without rebuilding a presentation.</figcaption>
+      </figure>
+
+      <aside class="cl-callout"><p>Treat the journey as data your team updates after every release, not as a deliverable that expires after the workshop.</p></aside>
+
+      <h2>Permissions and Shared Ownership</h2>
+
+      <p>A journey map becomes more useful when the right people can access it. But not everyone needs the same level of control.</p>
+
+      <p>The Journey Map Builder Permissions Guide explains the object, field and sharing access required for different actions. The <strong>Journey Map Builder Admin</strong> permission set supports administration, while optional <strong>Viewer</strong> and <strong>Editor</strong> permission sets help separate read access from editing access.</p>
+
+      <p>The accompanying test checklist helps administrators confirm that the intended access is working before rolling it out to the wider team.</p>
+
+      <!-- SCREENSHOT 4: Permissions Guide -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/jmb-permissions-guide.png" alt="Journey Map Builder Permissions Guide showing access requirements for administrators, editors and viewers" loading="lazy" />
+        <figcaption>The Permissions Guide helps administrators understand the access required for each role and action.</figcaption>
+      </figure>
+
+      <h2>A Real-World Walkthrough</h2>
+
+      <p>Consider a cross-functional team that has completed a customer journey workshop.</p>
+
+      <p><strong>Before User Journey Map Builder:</strong> The facilitator types the workshop notes into a slide deck and emails it around. A product manager edits their own copy, while a support lead keeps an older version. Six months later, a new hire asks which version is current, and nobody is sure.</p>
+
+      <p><strong>After User Journey Map Builder:</strong> The facilitator creates a Journey Map record. An admin has already placed the Journey Map Table component on the record page and configured a palette that matches the team's colours.</p>
+
+      <p>The facilitator adds the journey phases and runs the next review in Storyboard Read mode. Everyone sees the same structure on screen instead of opening different copies of a presentation.</p>
+
+      <p>During the meeting, the facilitator switches to Edit mode to reorder two phases and duplicate one for a new customer segment. After a product change, a team member updates the relevant phase. Viewers can see the update, while editing access remains limited to the people who should have it.</p>
+
+      <p>The journey map remains in Salesforce, ready for the next review and the next change.</p>
+
+      <h2>Slide-Deck Journeys vs User Journey Map Builder</h2>
+
+      <div class="cl-table-wrap">
+        <table class="cl-table">
+          <thead>
+            <tr>
+              <th scope="col">Area</th>
+              <th scope="col">The Old Way</th>
+              <th scope="col">The CodeyLabs Native Way</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Format</th>
+              <td>Slides and photos</td>
+              <td>Salesforce records</td>
+            </tr>
+            <tr>
+              <th scope="row">Updates</th>
+              <td>Re-exported and re-sent</td>
+              <td>Edited in place</td>
+            </tr>
+            <tr>
+              <th scope="row">Access control</th>
+              <td>Whoever holds the file</td>
+              <td>Permission sets: Admin, Editor and Viewer</td>
+            </tr>
+            <tr>
+              <th scope="row">Presentation</th>
+              <td>Rebuilt for each meeting</td>
+              <td>Storyboard Read mode</td>
+            </tr>
+            <tr>
+              <th scope="row">Context</th>
+              <td>Separate from CRM data</td>
+              <td>Inside Salesforce, alongside customer records</td>
+            </tr>
+            <tr>
+              <th scope="row">Maintenance</th>
+              <td>One facilitator</td>
+              <td>Shared ownership</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>The Bottom Line</h2>
+
+      <p>Customer journey mapping should not end when the workshop ends. The journey changes as products evolve, processes improve and customers behave differently.</p>
+
+      <p>User Journey Map Builder brings journey maps into Salesforce as records your team can present, edit and maintain. With the Journey Map Table, Storyboard Read and Edit modes, and configurable access, teams can keep the journey visible and current without depending on separate slide decks.</p>
+
+      <p>Move the journey map from a one-time workshop output to something your team can continue to use.</p>
+
+    </article>
+
+    <aside class="cl-author">
+      <span class="cl-author__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+      <div><p>Written by the CodeyLabs Team</p><p>Discover how CodeyLabs builds practical, Salesforce-native solutions for customer and delivery teams. <a href="https://www.linkedin.com/company/codeylabs" target="_blank" rel="noopener">Follow CodeyLabs</a> on LinkedIn for more insights.</p></div>
+    </aside>
+
+    <div class="cl-share"><span>Share:</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.codeylabs.com/bloguserjourneymapbuilder.html" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:?subject=Keep%20Customer%20Journey%20Maps%20Alive%20Inside%20Salesforce&amp;body=https://www.codeylabs.com/bloguserjourneymapbuilder.html">Email</a></div>
+  </div>
+</section>
+
+<section class="cl-section cl-section--tight" aria-labelledby="ctaT">
+  <div class="cl-container">
+    <div class="cl-pcta">
+      <div><h2 id="ctaT">Let's Talk About Your Journeys</h2><p>Tell us how you map customer journeys today and who needs to see or edit them. Our architects will walk you through how User Journey Map Builder could fit your Salesforce org.</p></div>
+      <div class="cl-pcta__actions"><a class="cl-btn cl-btn--dark" href="mailto:info@codeylabs.com?subject=User%20Journey%20Map%20Builder%20Enquiry">Talk to Our Architects</a><a class="cl-btn cl-btn--ghost" href="/blogs.html">All articles</a></div>
+    </div>
+  </div>
+</section>
+
+<script>document.querySelectorAll('.cl-reveal').forEach(function(el){el.classList.add('is-in');});</script>

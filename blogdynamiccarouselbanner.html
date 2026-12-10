@@ -1,0 +1,306 @@
+---
+layout: default
+pagename: blogdynamiccarouselbanner.html
+title: Put Announcements and Tips in Front of Users Inside Salesforce | CodeyLabs
+description: Stop relying on emails and Chatter posts to communicate important changes. Dynamic Carousel Banner displays targeted announcements, tips, images and videos inside Salesforce.
+ogtitle: Put Announcements and Tips in Front of Users Inside Salesforce | CodeyLabs
+ogdescription: Show the right announcements and actionable tips inside Salesforce. Manage carousel slides through Custom Metadata without custom code or deployment cycles.
+ogimage: https://www.codeylabs.com/assets/img/Blogs/dynamic-carousel-banner-salesforce.png
+canonical: https://www.codeylabs.com/blogdynamiccarouselbanner.html
+keywords: Salesforce carousel banner, Salesforce in-app announcements, Salesforce home page banner, Salesforce actionable tips, Salesforce Custom Metadata, Salesforce Lightning App Builder, Dynamic Carousel Banner, CodeyLabs
+---
+
+<style id="cl-blog-post-styles">
+/* Self-contained styles for CodeyLabs blog posts (uses variables, header, footer and .cl-btn from base styles.css) */
+[hidden]{display:none!important}
+.cl-arrow{display:inline-block;margin-left:6px;transition:transform .2s}
+.cl-btn:hover .cl-arrow,a:hover>.cl-arrow{transform:translateX(4px)}
+.cl-section--tight{padding:56px 0}
+.cl-phero{padding:56px 0 52px;text-align:center;background:radial-gradient(800px 360px at 85% -25%,rgba(255,206,49,.38),transparent 60%),radial-gradient(640px 320px at 0% 0%,rgba(13,157,218,.16),transparent 60%),linear-gradient(180deg,#fff 0%,var(--cl-soft) 100%);border-bottom:1px solid var(--cl-line)}
+.cl-crumb{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--cl-muted);margin-bottom:22px}
+.cl-crumb a{color:var(--cl-blue-d)!important}
+.cl-crumb a:hover{text-decoration:underline!important}
+.cl-crumb span[aria-hidden]{opacity:.5}
+.cl-phero h1{font-size:clamp(28px,4.2vw,48px);line-height:1.12;letter-spacing:-.025em;font-weight:800;color:var(--cl-ink);margin:0 auto 22px;max-width:900px}
+.cl-phero__sub{font-size:clamp(17px,2vw,20px);color:var(--cl-muted);max-width:760px;margin:-6px auto 22px}
+.cl-meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px}
+.cl-tag{font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--cl-soft);color:var(--cl-text);border:1px solid var(--cl-line)}
+.cl-tag--quotex{background:var(--cl-yellow-l);color:#7a5a00;border-color:#FFE7A1}
+.cl-tag--industry{background:rgba(13,157,218,.1);color:var(--cl-blue-d);border-color:rgba(13,157,218,.25)}
+.cl-tag--auto{background:#EEF1FF;color:#3b4bd1;border-color:#D7DCFF}
+.cl-read{font-size:14px;color:var(--cl-muted);font-weight:500}
+
+.cl-cover{max-width:960px;margin:-1px auto 0;padding:0 24px}
+.cl-cover img{display:block;width:100%;height:auto;max-height:480px;object-fit:cover;border-radius:24px;box-shadow:var(--cl-shadow-lg);border:6px solid #fff;margin-top:40px}
+
+.cl-article{max-width:760px;margin:0 auto;font-size:18.5px;line-height:1.85;color:var(--cl-text)}
+.cl-article p{margin:0 0 24px}
+.cl-article > p:first-child{font-size:21px;line-height:1.7;color:var(--cl-ink);font-weight:500}
+.cl-article strong,.cl-article b{color:var(--cl-ink)}
+.cl-article a{color:var(--cl-blue-d);text-decoration:underline}
+.cl-article h2{font-size:clamp(24px,3vw,32px);line-height:1.25;letter-spacing:-.015em;font-weight:800;color:var(--cl-ink);margin:52px 0 18px;padding-top:6px}
+.cl-article ul{list-style:none;margin:0 0 26px;padding:0}
+.cl-article ul li{position:relative;padding-left:32px;margin-bottom:14px}
+.cl-article ul li::before{content:"";position:absolute;left:0;top:8px;width:18px;height:18px;border-radius:50%;background:var(--cl-yellow-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1220' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat}
+.cl-callout{margin:36px 0;padding:26px 30px;background:var(--cl-yellow-l);border-left:5px solid var(--cl-yellow);border-radius:0 18px 18px 0}
+.cl-callout p{margin:0;font-size:20px;line-height:1.6;font-weight:600;color:var(--cl-ink)}
+
+/* In-article screenshot figures */
+.cl-figure{margin:34px 0 38px;background:#fff;border:1px solid var(--cl-line);border-radius:20px;padding:12px;box-shadow:var(--cl-shadow-md)}
+.cl-figure img{display:block;width:100%;height:auto;border-radius:12px}
+.cl-figure figcaption{margin-top:12px;padding:0 6px 4px;font-size:14.5px;line-height:1.5;color:var(--cl-muted);text-align:center}
+
+/* Video frames */
+.cl-vframe{position:relative!important;display:block!important;width:100%!important;height:0!important;padding:0 0 56.25% 0!important;margin:36px 0!important;border:0!important;border-radius:20px!important;overflow:hidden!important;background:#000!important;box-shadow:var(--cl-shadow-lg)!important}
+.cl-vframe iframe{position:absolute!important;top:0!important;left:0!important;width:100%!important;height:100%!important;border:0!important;display:block!important;visibility:visible!important;opacity:1!important}
+
+.cl-author{max-width:760px;margin:56px auto 0;display:flex;gap:20px;align-items:center;background:var(--cl-soft);border:1px solid var(--cl-line);border-radius:22px;padding:26px 30px}
+.cl-author__ic{flex:none;width:56px;height:56px;border-radius:50%;background:var(--cl-yellow);display:grid;place-items:center;color:var(--cl-ink)}
+.cl-author__ic svg{width:26px;height:26px}
+.cl-author p{margin:0;font-size:16px;line-height:1.6}
+.cl-author p:first-child{font-weight:800;color:var(--cl-ink);font-size:17px;margin-bottom:4px}
+.cl-author a{color:var(--cl-blue-d);font-weight:600;text-decoration:underline}
+.cl-share{max-width:760px;margin:22px auto 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cl-share span{font-weight:700;color:var(--cl-ink)}
+.cl-share a{font-size:14px;font-weight:600;color:var(--cl-text);background:#fff;border:1.5px solid var(--cl-line);border-radius:999px;padding:8px 16px;transition:border-color .2s,color .2s}
+.cl-share a:hover{border-color:var(--cl-ink);color:var(--cl-ink)}
+
+.cl-head--center{text-align:center}
+.cl-bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cl-bcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--cl-line);border-radius:22px;padding:26px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.cl-bcard:hover{transform:translateY(-5px);box-shadow:var(--cl-shadow-md)}
+.cl-bcard .cl-meta{justify-content:flex-start;margin-bottom:12px}
+.cl-bcard h3{font-size:19px;line-height:1.3;font-weight:800;letter-spacing:-.01em;margin:0 0 10px}
+.cl-bcard h3 a{color:var(--cl-ink)}
+.cl-bcard h3 a:hover{color:var(--cl-blue-d)}
+.cl-bcard p{flex:1;margin:0 0 16px;font-size:15.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cl-readmore{font-weight:700;color:var(--cl-blue-d)!important;align-self:flex-start}
+
+.cl-pcta{display:flex;align-items:center;justify-content:space-between;gap:32px;border-radius:32px;padding:46px 52px;background:linear-gradient(135deg,var(--cl-yellow),#FFE07A)}
+.cl-pcta h2{font-size:clamp(24px,3vw,34px);font-weight:800;color:var(--cl-ink);margin:0 0 6px;letter-spacing:-.015em}
+.cl-pcta p{margin:0;color:var(--cl-ink);max-width:560px}
+.cl-pcta__actions{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:960px){.cl-bgrid{grid-template-columns:1fr}.cl-pcta{flex-direction:column;align-items:flex-start;padding:34px 26px}}
+@media (max-width:600px){
+  .cl-article{font-size:17.5px}.cl-article > p:first-child{font-size:19px}
+  .cl-callout{padding:20px 20px}.cl-callout p{font-size:18px}
+  .cl-author{flex-direction:column;align-items:flex-start;padding:22px}
+  .cl-cover{padding:0 16px}.cl-cover img{border-width:4px;margin-top:28px}
+  .cl-figure{padding:8px;border-radius:16px}
+}
+@media (prefers-reduced-motion:reduce){.cl-bcard{transition:none}}
+.cl-reveal{opacity:1;transform:none}
+
+/* Comparison table */
+.cl-table-wrap{overflow-x:auto;margin:30px 0 36px;border:1px solid var(--cl-line);border-radius:18px;background:#fff}
+.cl-table{width:100%;min-width:640px;border-collapse:collapse;font-size:15.5px;line-height:1.55}
+.cl-table th,.cl-table td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--cl-line)}
+.cl-table thead th{background:var(--cl-soft);color:var(--cl-ink);font-weight:800;font-size:15px}
+.cl-table tbody th{color:var(--cl-ink);font-weight:700;width:22%}
+.cl-table tbody tr:last-child th,.cl-table tbody tr:last-child td{border-bottom:0}
+.cl-table td:nth-child(2){background:rgba(255,206,49,.12)}
+.cl-note{font-size:15px!important;line-height:1.65!important;color:var(--cl-muted)!important;font-weight:400!important}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Put Announcements and Tips in Front of Users Inside Salesforce",
+      "description": "Stop relying on emails and Chatter posts to communicate important changes. Dynamic Carousel Banner displays targeted announcements, tips, images and videos inside Salesforce.",
+      "image": "https://www.codeylabs.com/assets/img/Blogs/dynamic-carousel-banner-salesforce.png",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "mainEntityOfPage": "https://www.codeylabs.com/blogdynamiccarouselbanner.html",
+      "author": { "@type": "Person", "name": "Rahul Jain" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "CodeyLabs",
+        "url": "https://www.codeylabs.com",
+        "logo": { "@type": "ImageObject", "url": "https://www.codeylabs.com/assets/img/codeylabs_logo.svg" },
+        "sameAs": [
+          "https://www.linkedin.com/company/codeylabs",
+          "https://www.youtube.com/@CodeyLabs"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Dynamic Carousel Banner for Salesforce?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dynamic Carousel Banner is a managed Salesforce package that displays configurable announcement banners and actionable tips on Lightning Home pages and record pages."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Salesforce admins update carousel announcements without a deployment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Slides are managed through Custom Metadata, including titles, images, buttons and display order, so admins can update content without a custom-code release."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can announcements be targeted to different Salesforce apps?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. App-level and user targeting, including an App Name Filter configured through Custom Metadata, helps show relevant messages in the intended Salesforce app and to the intended audience."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<section class="cl-phero" aria-labelledby="pTitle">
+  <div class="cl-container">
+    <nav class="cl-crumb" aria-label="Breadcrumb"><a href="/blogs.html">Blogs</a><span aria-hidden="true">/</span><span>In-App Communication</span></nav>
+    <h1 id="pTitle">Put Announcements and Tips in Front of Users Inside Salesforce</h1>
+    <p class="cl-phero__sub">Stop sending important updates into crowded inboxes. Put announcements, guidance and actionable tips where your Salesforce users already work.</p>
+    <div class="cl-meta"><span class="cl-tag cl-tag--industry">Dynamic Carousel Banner</span><span class="cl-tag cl-tag--auto">Salesforce Productivity</span><span class="cl-read">6 min read</span></div>
+  </div>
+</section>
+
+<!-- HERO COVER IMAGE PLACEHOLDER (1200x630 recommended) -->
+<div class="cl-cover">
+  <img src="/assets/img/Blogs/dynamic-carousel-banner-salesforce.png" alt="Dynamic Carousel Banner displaying announcements and actionable tips inside a Salesforce Lightning workspace" />
+</div>
+
+<section class="cl-section" aria-label="Article">
+  <div class="cl-container">
+    <article class="cl-article">
+      <p>You announce a new process, a policy change or a campaign. The message goes out by email, then Chatter, then perhaps a wiki page. A week later, users are still asking about the old process, and support has answered the same question twelve times.</p>
+
+      <p>The problem is not always the message. It is where the message appears. When important communication happens outside the workspace, users can easily miss it. Adoption slows down, teams repeat explanations, and administrators spend time correcting behaviour that could have been guided from the start.</p>
+
+      <aside class="cl-callout"><p>If users spend their working day inside Salesforce, important announcements should reach them inside Salesforce too.</p></aside>
+
+      <h2>Why Standard Announcement Channels Fall Short</h2>
+      <p>Most teams already have ways to communicate changes. But the usual channels are not designed to keep important guidance visible while people are doing their work.</p>
+
+      <ul>
+        <li><strong>Email and Chatter compete for attention.</strong> Messages quickly move down the inbox or feed. New employees may never see an older announcement, even when it still matters.</li>
+        <li><strong>Home page rich text is static.</strong> A fixed message can become outdated. It is difficult to manage different content for different apps or audiences.</li>
+        <li><strong>Custom components need developer support.</strong> Even a small wording change can become a development request. Seasonal campaigns and process reminders should not need a deployment cycle.</li>
+        <li><strong>External in-app guidance adds another layer.</strong> Additional licences and external scripts can introduce cost, integration and governance questions for a relatively simple communication need.</li>
+      </ul>
+
+      <p>Each workaround creates a trade-off. You either struggle to get attention or introduce more cost and effort than the task should require.</p>
+
+      <h2>Bring Announcements Into the Salesforce Workspace</h2>
+      <p><strong>Dynamic Carousel Banner</strong> is a managed package that deploys configurable notification banners across Salesforce Sales, Service, Marketing and Community Clouds. It is native to Salesforce, with no external servers.</p>
+
+      <p>Instead of asking users to remember an email, admins can place announcements on Lightning Home pages and record pages. The message becomes part of the workspace where users carry out their daily activities.</p>
+
+      <h2>What Dynamic Carousel Banner Changes</h2>
+      <p>The package brings together configurable content, audience targeting and admin-managed slide presentation.</p>
+
+      <ul>
+        <li><strong>Put messages where users work.</strong> Add the carousel to a Lightning Home page or supported record page so announcements are visible in the Salesforce workspace.</li>
+        <li><strong>Present richer content.</strong> Use slide sequencing, HTML content and YouTube content to make announcements more useful and engaging.</li>
+        <li><strong>Target the right audience.</strong> Use app-level and user targeting, including an App Name Filter configured through Custom Metadata, to show relevant content in the intended app.</li>
+        <li><strong>Configure without custom code.</strong> Add the component through Lightning App Builder, configure the app name and items per page, and manage the presentation through configuration.</li>
+        <li><strong>Manage slides through Custom Metadata.</strong> Configure slide titles, images, buttons and Display Order. Admins can update what users see without requiring a code deployment.</li>
+        <li><strong>Show guidance in context.</strong> Place the Home Carousel Banner on Case record pages and use an Actionable Tip to remind agents about the process while they are working on a case.</li>
+      </ul>
+
+      <!-- SCREENSHOT 1: Dynamic Carousel Banner on Salesforce Lightning Home Page -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/dynamic-carousel-banner-home-page.png" alt="Dynamic Carousel Banner showing an announcement on a Salesforce Lightning Home page" loading="lazy" />
+        <figcaption>Announcements appear inside the Salesforce Home page, where users already start their working day.</figcaption>
+      </figure>
+
+      <aside class="cl-callout"><p>Admins manage the messages through Custom Metadata. Changing what users see does not need a custom-code deployment.</p></aside>
+
+      <h2>A Real-World Walkthrough: A New Escalation Policy</h2>
+      <p>Imagine a service team introducing a new escalation policy for 200 support agents.</p>
+
+      <p><strong>Before:</strong> The service lead emails the new policy to all agents. Some open it, others miss it, and a week later cases are still being escalated using the old process. Another email goes out to correct the behaviour. The same communication problem starts again.</p>
+
+      <p><strong>With Dynamic Carousel Banner:</strong> The admin configures the message once and places it in the Service app, where agents can see it during their normal work.</p>
+
+      <ul>
+        <li><strong>Add the carousel component.</strong> The admin opens Lightning App Builder and adds the carousel to the Service app's Home page and the Case record page.</li>
+        <li><strong>Create the announcement slide.</strong> The admin creates a Custom Metadata record with a title, an image and a button linking to the escalation policy.</li>
+        <li><strong>Set the display order and audience.</strong> The admin configures the slide's Display Order and the app filter so the announcement is intended for the Service app.</li>
+        <li><strong>Add an actionable reminder.</strong> An Actionable Tip on the Case page reminds agents of the new escalation steps while they are handling a case.</li>
+        <li><strong>Include supporting content.</strong> A YouTube walkthrough can be added as another slide to explain the updated process.</li>
+        <li><strong>Update when the policy changes.</strong> The admin edits the relevant metadata record to update the message, rather than raising a development request for another deployment.</li>
+      </ul>
+
+      <!-- SCREENSHOT 2: Custom Metadata Slide Configuration -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/dynamic-carousel-banner-custom-metadata.png" alt="Salesforce Custom Metadata configuration for Dynamic Carousel Banner slides" loading="lazy" />
+        <figcaption>Slide content, images, buttons and display order are managed through Custom Metadata.</figcaption>
+      </figure>
+
+      <!-- SCREENSHOT 3: Actionable Tip on Case Record Page -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/dynamic-carousel-banner-actionable-tip.png" alt="Actionable Tip displayed on a Salesforce Case record page for service agents" loading="lazy" />
+        <figcaption>An Actionable Tip brings process guidance into the Case page, where agents can use it during their work.</figcaption>
+      </figure>
+
+      <!-- SCREENSHOT 4: Carousel with Rich Content or YouTube -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/dynamic-carousel-banner-rich-content.png" alt="Dynamic Carousel Banner showing rich content and a video announcement in Salesforce" loading="lazy" />
+        <figcaption>Use rich content and video slides to make important announcements easier to understand.</figcaption>
+      </figure>
+
+      <h2>Announcement Channels Compared</h2>
+      <p>Dynamic Carousel Banner does not replace every communication channel. It gives Salesforce admins another way to make important messages visible inside the application.</p>
+
+      <div class="cl-table-wrap">
+        <table class="cl-table">
+          <thead>
+            <tr>
+              <th scope="col">Area</th>
+              <th scope="col">Traditional Approach</th>
+              <th scope="col">Dynamic Carousel Banner</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Visibility</th><td>Inbox or Chatter feed</td><td>Inside the Salesforce workspace</td></tr>
+            <tr><th scope="row">Targeting</th><td>Often broad, one message for everyone</td><td>App-level and user targeting</td></tr>
+            <tr><th scope="row">Content</th><td>Email text or static page</td><td>HTML, images, YouTube content and buttons</td></tr>
+            <tr><th scope="row">Updates</th><td>Resend and hope users notice</td><td>Edit slide configuration through Custom Metadata</td></tr>
+            <tr><th scope="row">Development</th><td>Custom component may need developer changes</td><td>Admin configuration through Lightning App Builder and metadata</td></tr>
+            <tr><th scope="row">Hosting</th><td>May depend on external tools or scripts</td><td>Managed package inside Salesforce</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Make Salesforce a Better Place to Communicate</h2>
+      <p>Every release, policy update, campaign and process change creates a communication task. But sending a message is not the same as making sure people see it when they need it.</p>
+
+      <p>With <strong>Dynamic Carousel Banner</strong>, Salesforce admins can place announcements and actionable tips inside the workspace, target content by app and user, and manage slides through Custom Metadata.</p>
+
+      <p>The result is a more practical way to keep users informed without turning every content update into a development cycle.</p>
+
+      <p class="cl-note">Dynamic Carousel Banner is designed to complement your existing communication channels by making selected messages visible within Salesforce.</p>
+    </article>
+
+    <aside class="cl-author">
+      <span class="cl-author__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+      <div><p>Written by the CodeyLabs Team</p><p>Discover practical ways to improve the Salesforce user experience with native, admin-friendly solutions. <a href="https://www.linkedin.com/company/codeylabs" target="_blank" rel="noopener">Follow CodeyLabs</a> on LinkedIn for more insights.</p></div>
+    </aside>
+
+    <div class="cl-share"><span>Share:</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.codeylabs.com/blogdynamiccarouselbanner.html" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:?subject=Put%20Announcements%20and%20Tips%20in%20Front%20of%20Users%20Inside%20Salesforce&amp;body=https://www.codeylabs.com/blogdynamiccarouselbanner.html">Email</a></div>
+  </div>
+</section>
+
+<section class="cl-section cl-section--tight" aria-labelledby="ctaT">
+  <div class="cl-container">
+    <div class="cl-pcta">
+      <div><h2 id="ctaT">Want to improve communication inside Salesforce?</h2><p>Tell us what your users need to notice, which Salesforce apps they work in, and where announcements should appear. Our architects will show you how Dynamic Carousel Banner can fit your org.</p></div>
+      <div class="cl-pcta__actions"><a class="cl-btn cl-btn--dark" href="mailto:info@codeylabs.com?subject=Dynamic%20Carousel%20Banner%20Enquiry">Talk to Our Team</a><a class="cl-btn cl-btn--ghost" href="/blogs.html">All articles</a></div>
+    </div>
+  </div>
+</section>
+<script>document.querySelectorAll('.cl-reveal').forEach(function(el){el.classList.add('is-in');});</script>

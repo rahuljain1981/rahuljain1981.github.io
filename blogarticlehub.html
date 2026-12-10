@@ -1,0 +1,342 @@
+---
+layout: default
+pagename: blogarticlehub.html
+title: Launch a Public Salesforce Help Center Without Knowledge Licences | CodeyLabs
+description: Build a public, searchable Salesforce help center without Knowledge licences or custom code. Discover how Article Hub connects published articles, cases and AI-assisted authoring.
+ogtitle: Launch a Public Salesforce Help Center Without Knowledge Licences | CodeyLabs
+ogdescription: Build a public, searchable Salesforce help center without Knowledge licences or custom code. Discover how Article Hub connects published articles, cases and AI-assisted authoring.
+ogimage: https://www.codeylabs.com/assets/img/Blogs/article-hub-salesforce-help-center.png
+canonical: https://www.codeylabs.com/blogarticlehub.html
+keywords: Salesforce Help Center, Salesforce Knowledge alternative, Salesforce Knowledge licences, public help center, Salesforce LWR, Article Hub, case deflection, Salesforce native knowledge base, CodeyLabs
+---
+
+<style id="cl-blog-post-styles">
+/* Self-contained styles for CodeyLabs blog posts (uses variables, header, footer and .cl-btn from base styles.css) */
+[hidden]{display:none!important}
+.cl-arrow{display:inline-block;margin-left:6px;transition:transform .2s}
+.cl-btn:hover .cl-arrow,a:hover>.cl-arrow{transform:translateX(4px)}
+.cl-section--tight{padding:56px 0}
+.cl-phero{padding:56px 0 52px;text-align:center;background:radial-gradient(800px 360px at 85% -25%,rgba(255,206,49,.38),transparent 60%),radial-gradient(640px 320px at 0% 0%,rgba(13,157,218,.16),transparent 60%),linear-gradient(180deg,#fff 0%,var(--cl-soft) 100%);border-bottom:1px solid var(--cl-line)}
+.cl-crumb{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--cl-muted);margin-bottom:22px}
+.cl-crumb a{color:var(--cl-blue-d)!important}
+.cl-crumb a:hover{text-decoration:underline!important}
+.cl-crumb span[aria-hidden]{opacity:.5}
+.cl-phero h1{font-size:clamp(28px,4.2vw,48px);line-height:1.12;letter-spacing:-.025em;font-weight:800;color:var(--cl-ink);margin:0 auto 22px;max-width:900px}
+.cl-phero__sub{font-size:clamp(17px,2vw,20px);color:var(--cl-muted);max-width:760px;margin:-6px auto 22px}
+.cl-meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px}
+.cl-tag{font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--cl-soft);color:var(--cl-text);border:1px solid var(--cl-line)}
+.cl-tag--quotex{background:var(--cl-yellow-l);color:#7a5a00;border-color:#FFE7A1}
+.cl-tag--industry{background:rgba(13,157,218,.1);color:var(--cl-blue-d);border-color:rgba(13,157,218,.25)}
+.cl-tag--auto{background:#EEF1FF;color:#3b4bd1;border-color:#D7DCFF}
+.cl-read{font-size:14px;color:var(--cl-muted);font-weight:500}
+
+.cl-cover{max-width:960px;margin:-1px auto 0;padding:0 24px}
+.cl-cover img{display:block;width:100%;height:auto;max-height:480px;object-fit:cover;border-radius:24px;box-shadow:var(--cl-shadow-lg);border:6px solid #fff;margin-top:40px}
+
+.cl-article{max-width:760px;margin:0 auto;font-size:18.5px;line-height:1.85;color:var(--cl-text)}
+.cl-article p{margin:0 0 24px}
+.cl-article > p:first-child{font-size:21px;line-height:1.7;color:var(--cl-ink);font-weight:500}
+.cl-article strong,.cl-article b{color:var(--cl-ink)}
+.cl-article a{color:var(--cl-blue-d);text-decoration:underline}
+.cl-article h2{font-size:clamp(24px,3vw,32px);line-height:1.25;letter-spacing:-.015em;font-weight:800;color:var(--cl-ink);margin:52px 0 18px;padding-top:6px}
+.cl-article ul{list-style:none;margin:0 0 26px;padding:0}
+.cl-article ul li{position:relative;padding-left:32px;margin-bottom:14px}
+.cl-article ul li::before{content:"";position:absolute;left:0;top:8px;width:18px;height:18px;border-radius:50%;background:var(--cl-yellow-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1220' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat}
+.cl-callout{margin:36px 0;padding:26px 30px;background:var(--cl-yellow-l);border-left:5px solid var(--cl-yellow);border-radius:0 18px 18px 0}
+.cl-callout p{margin:0;font-size:20px;line-height:1.6;font-weight:600;color:var(--cl-ink)}
+
+/* In-article screenshot figures */
+.cl-figure{margin:34px 0 38px;background:#fff;border:1px solid var(--cl-line);border-radius:20px;padding:12px;box-shadow:var(--cl-shadow-md)}
+.cl-figure img{display:block;width:100%;height:auto;border-radius:12px}
+.cl-figure figcaption{margin-top:12px;padding:0 6px 4px;font-size:14.5px;line-height:1.5;color:var(--cl-muted);text-align:center}
+
+/* video frames: fixed 16:9 box, independent of any grid */
+.cl-vframe{position:relative!important;display:block!important;width:100%!important;height:0!important;padding:0 0 56.25% 0!important;margin:36px 0!important;border:0!important;border-radius:20px!important;overflow:hidden!important;background:#000!important;box-shadow:var(--cl-shadow-lg)!important}
+.cl-vframe iframe{position:absolute!important;top:0!important;left:0!important;width:100%!important;height:100%!important;border:0!important;display:block!important;visibility:visible!important;opacity:1!important}
+
+.cl-author{max-width:760px;margin:56px auto 0;display:flex;gap:20px;align-items:center;background:var(--cl-soft);border:1px solid var(--cl-line);border-radius:22px;padding:26px 30px}
+.cl-author__ic{flex:none;width:56px;height:56px;border-radius:50%;background:var(--cl-yellow);display:grid;place-items:center;color:var(--cl-ink)}
+.cl-author__ic svg{width:26px;height:26px}
+.cl-author p{margin:0;font-size:16px;line-height:1.6}
+.cl-author p:first-child{font-weight:800;color:var(--cl-ink);font-size:17px;margin-bottom:4px}
+.cl-author a{color:var(--cl-blue-d);font-weight:600;text-decoration:underline}
+.cl-share{max-width:760px;margin:22px auto 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cl-share span{font-weight:700;color:var(--cl-ink)}
+.cl-share a{font-size:14px;font-weight:600;color:var(--cl-text);background:#fff;border:1.5px solid var(--cl-line);border-radius:999px;padding:8px 16px;transition:border-color .2s,color .2s}
+.cl-share a:hover{border-color:var(--cl-ink);color:var(--cl-ink)}
+
+.cl-head--center{text-align:center}
+.cl-bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cl-bcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--cl-line);border-radius:22px;padding:26px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.cl-bcard:hover{transform:translateY(-5px);box-shadow:var(--cl-shadow-md)}
+.cl-bcard .cl-meta{justify-content:flex-start;margin-bottom:12px}
+.cl-bcard h3{font-size:19px;line-height:1.3;font-weight:800;letter-spacing:-.01em;margin:0 0 10px}
+.cl-bcard h3 a{color:var(--cl-ink)}
+.cl-bcard h3 a:hover{color:var(--cl-blue-d)}
+.cl-bcard p{flex:1;margin:0 0 16px;font-size:15.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cl-readmore{font-weight:700;color:var(--cl-blue-d)!important;align-self:flex-start}
+
+.cl-pcta{display:flex;align-items:center;justify-content:space-between;gap:32px;border-radius:32px;padding:46px 52px;background:linear-gradient(135deg,var(--cl-yellow),#FFE07A)}
+.cl-pcta h2{font-size:clamp(24px,3vw,34px);font-weight:800;color:var(--cl-ink);margin:0 0 6px;letter-spacing:-.015em}
+.cl-pcta p{margin:0;color:var(--cl-ink);max-width:560px}
+.cl-pcta__actions{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:960px){.cl-bgrid{grid-template-columns:1fr}.cl-pcta{flex-direction:column;align-items:flex-start;padding:34px 26px}}
+@media (max-width:600px){
+  .cl-article{font-size:17.5px}.cl-article > p:first-child{font-size:19px}
+  .cl-callout{padding:20px 20px}.cl-callout p{font-size:18px}
+  .cl-author{flex-direction:column;align-items:flex-start;padding:22px}
+  .cl-cover{padding:0 16px}.cl-cover img{border-width:4px;margin-top:28px}
+  .cl-figure{padding:8px;border-radius:16px}
+}
+@media (prefers-reduced-motion:reduce){.cl-bcard{transition:none}}
+.cl-reveal{opacity:1;transform:none}
+/* comparison table */
+.cl-table-wrap{overflow-x:auto;margin:30px 0 36px;border:1px solid var(--cl-line);border-radius:18px;background:#fff}
+.cl-table{width:100%;min-width:640px;border-collapse:collapse;font-size:15.5px;line-height:1.55}
+.cl-table th,.cl-table td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--cl-line)}
+.cl-table thead th{background:var(--cl-soft);color:var(--cl-ink);font-weight:800;font-size:15px}
+.cl-table tbody th{color:var(--cl-ink);font-weight:700;width:22%}
+.cl-table tbody tr:last-child th,.cl-table tbody tr:last-child td{border-bottom:0}
+.cl-table td:nth-child(2){background:rgba(255,206,49,.12)}
+.cl-note{font-size:15px!important;line-height:1.65!important;color:var(--cl-muted)!important;font-weight:400!important}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Launch a Public Salesforce Help Center Without Knowledge Licences",
+      "description": "Build a public, searchable Salesforce help center without Knowledge licences or custom code. Discover how Article Hub connects published articles, cases and AI-assisted authoring.",
+      "image": "https://www.codeylabs.com/assets/img/Blogs/article-hub-salesforce-help-center.png",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "mainEntityOfPage": "https://www.codeylabs.com/blogarticlehub.html",
+      "author": { "@type": "Person", "name": "Rahul Jain" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "CodeyLabs",
+        "url": "https://www.codeylabs.com",
+        "logo": { "@type": "ImageObject", "url": "https://www.codeylabs.com/assets/img/codeylabs_logo.svg" },
+        "sameAs": [
+          "https://www.linkedin.com/company/codeylabs",
+          "https://www.youtube.com/@CodeyLabs"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can you build a public Salesforce help center without Knowledge licences?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Article Hub provides a public Salesforce help center without requiring Salesforce Knowledge licences. It uses a drag-and-drop LWR Knowledge Base component and guided public site setup on Experience Cloud."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can support agents find help articles directly from a Salesforce Case?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Article Hub includes the Search Knowledge Articles component for the Case record page, which matches articles to the case subject automatically."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can AI help update Article Hub content?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The Claudeforce KAV Update workflow lets an AI assistant rewrite a rough article draft in place. The author can review the changes before publishing."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<section class="cl-phero" aria-labelledby="pTitle">
+  <div class="cl-container">
+    <nav class="cl-crumb" aria-label="Breadcrumb"><a href="/blogs.html">Blogs</a><span aria-hidden="true">/</span><span>Article Hub</span></nav>
+    <h1 id="pTitle">Launch a Public Salesforce Help Center Without Knowledge Licences</h1>
+    <p class="cl-phero__sub">Stop rewriting support answers. Publish searchable articles, connect them to Cases and let customers find solutions themselves.</p>
+    <div class="cl-meta"><span class="cl-tag cl-tag--industry">Article Hub</span><span class="cl-tag cl-tag--auto">Salesforce Native</span><span class="cl-read">6 min read</span></div>
+  </div>
+</section>
+
+<!-- HERO COVER IMAGE PLACEHOLDER (1200x630 recommended) -->
+<div class="cl-cover">
+  <img src="/assets/img/Blogs/article-hub-salesforce-help-center.png" alt="CodeyLabs Article Hub public Salesforce help center with searchable support articles" />
+</div>
+
+<section class="cl-section" aria-label="Article">
+  <div class="cl-container">
+    <article class="cl-article">
+
+      <p>A customer emails a question your team answered last week. An agent searches the wiki, finds nothing useful, and writes a reply from scratch. The following week, a different agent does the same. Meanwhile, the real answer sits in a closed Case, a PDF or one person's memory.</p>
+
+      <p>Every repeated question is support capacity you did not need to spend. A public, searchable help center can help deflect tickets, but many teams keep postponing the project. Salesforce Knowledge licences add per-user cost. A custom portal becomes a development project. An external wiki is easy to start but disconnected from the Case.</p>
+
+      <p>So the same questions keep arriving, new agents relearn the same answers, and customers wait for replies that already exist somewhere.</p>
+
+      <aside class="cl-callout"><p>Your support team should not have to write the same answer five times. Capture it once, publish it and make it available wherever customers and agents need it.</p></aside>
+
+      <h2>Why Standard Help Center Approaches Fall Short</h2>
+
+      <p>Most teams already know they need a better way to manage support content. The challenge is choosing an approach that is practical to launch and maintain.</p>
+
+      <ul>
+        <li><strong>Salesforce Knowledge licences:</strong> Knowledge is powerful, but per-user licensing and setup effort can be difficult to justify for a small team or a help center focused on one product line.</li>
+        <li><strong>External help-desk platforms:</strong> They provide a ready-made portal, but your content now lives in a second system. Agents work in two places, and linking articles to Cases becomes a manual task. Another vendor also means another security review.</li>
+        <li><strong>Custom portals:</strong> A custom build needs developers and ongoing upkeep. Each Salesforce release can introduce maintenance work, while every improvement competes for space in the development backlog.</li>
+        <li><strong>Hand-edited HTML articles:</strong> Raw markup is not a friendly authoring experience. Formatting becomes inconsistent, updates get postponed and content gradually becomes stale.</li>
+      </ul>
+
+      <p>The knowledge base ends up either too expensive to start or too painful to maintain. Neither outcome helps customers find answers before they raise a ticket.</p>
+
+      <h2>The Paradigm Shift: A Native Knowledge Base</h2>
+
+      <p><strong>Article Hub</strong> lets you launch a public Salesforce help center without Knowledge licences and without custom code. It is 100% Salesforce-native: articles, versions and portal content live in your Salesforce org, with no external servers and no connected apps.</p>
+
+      <p>The important difference is that the help center, the Case page and the article publishing process are connected through the same Salesforce data model.</p>
+
+      <!-- SCREENSHOT 1: Article Hub public help center homepage -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/article-hub-knowledge-base-homepage.png" alt="Article Hub public Salesforce help center homepage with search, solution filters and popular articles" loading="lazy" />
+        <figcaption>Article Hub gives customers a public place to search articles, browse topics and find popular answers.</figcaption>
+      </figure>
+
+      <h2>From Support Problem to Native Salesforce Capability</h2>
+
+      <p>Article Hub brings together the pieces needed to create, organise, publish and find support content.</p>
+
+      <ul>
+        <li><strong>No public portal:</strong> A drag-and-drop LWR Knowledge Base component and guided public site setup on Experience Cloud (LWR) give you a branded help center without custom development.</li>
+        <li><strong>Over-exposed data:</strong> Scoped guest access, permission sets and a sharing rule help ensure that only published articles are visible to public visitors.</li>
+        <li><strong>Agents cannot find answers:</strong> The Search Knowledge Articles (<strong>searchKAonCase</strong>) component on the Case record page matches articles to the Case subject automatically.</li>
+        <li><strong>Inconsistent authoring:</strong> The Article Version Editor provides a formatting toolbar for dividers, page breaks, column tables, callouts, checklists, stats and timelines. Authors can also use Edit HTML and block colour styling.</li>
+        <li><strong>Rich content requirements:</strong> YouTube embeds through a simple placeholder and install URLs let authors add video walkthroughs and useful resources to articles.</li>
+        <li><strong>Lost publishing history:</strong> Version-controlled publishing, Article Versions and previous/next article linking make content changes traceable.</li>
+        <li><strong>Hard-to-organise content:</strong> A two-tier taxonomy using Section and Category picklists keeps articles structured as the knowledge base grows.</li>
+        <li><strong>Slow article rewriting:</strong> Claudeforce with MCP provides a KAV Update workflow. An AI assistant can rewrite a rough draft in place; the author reviews the changes and publishes them without copy-paste between tools.</li>
+        <li><strong>Poor findability:</strong> Homepage search with solution filtering, a Top 10 popular articles view, an article tree and article-level feedback help visitors discover relevant content. The footer can show views, article number, last updated and like/dislike.</li>
+      </ul>
+
+      <!-- SCREENSHOT 2: Article Hub Case page article suggestions -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/article-hub-case-article-suggestions.png" alt="Article Hub Search Knowledge Articles component suggesting relevant help articles on a Salesforce Case record" loading="lazy" />
+        <figcaption>Relevant articles appear in the Salesforce Case context, helping agents find existing answers while handling support requests.</figcaption>
+      </figure>
+
+      <!-- SCREENSHOT 3: Article Version Editor -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/article-hub-version-editor.png" alt="Article Hub Version Editor with formatting tools for structured Salesforce support articles" loading="lazy" />
+        <figcaption>The Article Version Editor gives authors a structured way to create and maintain readable support content.</figcaption>
+      </figure>
+
+      <aside class="cl-callout"><p>Content, Cases and the public portal share one Salesforce data model. Improve an article once, and that improvement can support both customer self-service and agent-assisted support.</p></aside>
+
+      <h2>AI-Assisted Article Updates with Claudeforce</h2>
+
+      <p>Creating the first version of an article is only part of the work. Support teams also need to keep content clear, current and useful as products and processes change.</p>
+
+      <p>Article Hub includes a <strong>KAV Update workflow through Claudeforce and MCP</strong>. An author can start with a rough draft and ask an AI assistant to rewrite it in place. The updated content is available for review in the workflow, so the author can check the changes before publishing.</p>
+
+      <p>This reduces the manual cycle of copying content into another AI tool, rewriting it, and pasting it back into Salesforce. The author remains part of the publishing process.</p>
+
+      <!-- SCREENSHOT 4: Claudeforce KAV Update workflow -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/article-hub-claudeforce-update.png" alt="Claudeforce KAV Update workflow using an AI assistant to rewrite an Article Hub draft for review" loading="lazy" />
+        <figcaption>Claudeforce helps rewrite a rough article draft in place. The author reviews the updated content before publishing.</figcaption>
+      </figure>
+
+      <h2>A Real-World Walkthrough</h2>
+
+      <p>Consider a support team that repeatedly handles the same product issue.</p>
+
+      <p><strong>Before Article Hub:</strong> An agent resolves a recurring issue and pastes the answer into a Case email. Nobody records it as reusable knowledge. The next agent starts from zero, and customers have nowhere to look before writing in.</p>
+
+      <p><strong>After Article Hub:</strong> An admin has set up the public site and added the Knowledge Base component. The agent drafts an article from the resolved Case, assigns its Section and Category, and links the previous and next articles in the series.</p>
+
+      <p>In the Version Editor, the agent adds a callout and embeds a YouTube walkthrough. They then ask Claude, through the KAV Update workflow, to rewrite the rough draft. The agent reviews the changes and publishes the article.</p>
+
+      <p>The next agent opens a similar Case and sees the article suggested on the Case page. A customer finds the same answer on the public help center before logging a ticket.</p>
+
+      <p>Over time, the Top 10 popular articles view helps the team understand which answers attract the most attention and where additional support content may be useful.</p>
+
+      <h2>Traditional Knowledge Approaches vs Article Hub</h2>
+
+      <div class="cl-table-wrap">
+        <table class="cl-table">
+          <thead>
+            <tr>
+              <th scope="col">Area</th>
+              <th scope="col">The Old Way</th>
+              <th scope="col">The CodeyLabs Native Way</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Licences</th>
+              <td>Per-user Knowledge licences</td>
+              <td>No Knowledge licences needed</td>
+            </tr>
+            <tr>
+              <th scope="row">Portal</th>
+              <td>Custom development or a third party</td>
+              <td>Drag-and-drop LWR component</td>
+            </tr>
+            <tr>
+              <th scope="row">Case integration</th>
+              <td>Manual article links</td>
+              <td>Automatic suggestions on the Case page</td>
+            </tr>
+            <tr>
+              <th scope="row">Authoring</th>
+              <td>Raw HTML or rich-text workarounds</td>
+              <td>Version Editor with callouts and embeds</td>
+            </tr>
+            <tr>
+              <th scope="row">Updates</th>
+              <td>Overwrite and hope</td>
+              <td>Version-controlled publishing</td>
+            </tr>
+            <tr>
+              <th scope="row">Hosting</th>
+              <td>External or custom</td>
+              <td>Inside your Salesforce org</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>The Bottom Line</h2>
+
+      <p>A help center should make support easier, not introduce another platform to maintain. Article Hub brings public self-service, article authoring, version control and Case-level article suggestions into Salesforce--without Knowledge licences or custom code.</p>
+
+      <p>Instead of answering the same question repeatedly, your team can capture the answer once, publish it and make it available to both customers and agents.</p>
+
+    </article>
+
+    <aside class="cl-author">
+      <span class="cl-author__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+      <div><p>Written by the CodeyLabs Team</p><p>Discover how CodeyLabs builds practical, Salesforce-native solutions for support and service teams. <a href="https://www.linkedin.com/company/codeylabs" target="_blank" rel="noopener">Follow CodeyLabs</a> on LinkedIn for more insights.</p></div>
+    </aside>
+
+    <div class="cl-share"><span>Share:</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.codeylabs.com/blogarticlehub.html" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:?subject=Launch%20a%20Public%20Salesforce%20Help%20Center%20Without%20Knowledge%20Licences&amp;body=https://www.codeylabs.com/blogarticlehub.html">Email</a></div>
+  </div>
+</section>
+
+<section class="cl-section cl-section--tight" aria-labelledby="ctaT">
+  <div class="cl-container">
+    <div class="cl-pcta">
+      <div><h2 id="ctaT">Let's Talk About Your Support Content</h2><p>Tell us where your articles live today, how agents find them and what you want customers to self-serve. Our architects will walk you through how Article Hub can fit your Salesforce org.</p></div>
+      <div class="cl-pcta__actions"><a class="cl-btn cl-btn--dark" href="mailto:info@codeylabs.com?subject=Article%20Hub%20Enquiry">Talk to Our Architects</a><a class="cl-btn cl-btn--ghost" href="/blogs.html">All articles</a></div>
+    </div>
+  </div>
+</section>
+
+<script>document.querySelectorAll('.cl-reveal').forEach(function(el){el.classList.add('is-in');});</script>

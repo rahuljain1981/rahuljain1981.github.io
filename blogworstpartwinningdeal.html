@@ -1,0 +1,274 @@
+---
+layout: default
+pagename: blogworstpartwinningdeal.html
+title: The Worst Part of Winning a Deal Shouldn't Be Tuesday Morning | CodeyLabs
+description: Every consulting founder knows the Closed Won rush. Then the client emails, "Excited to kick off Monday!" See how QuoteX Sync Resource Requests turns the scramble between scoping and staffing into a three-second handoff.
+ogtitle: The Worst Part of Winning a Deal Shouldn't Be Tuesday Morning | CodeyLabs
+ogdescription: Every consulting founder knows the Closed Won rush. Then the client emails, "Excited to kick off Monday!" See how QuoteX Sync Resource Requests turns the scramble between scoping and staffing into a three-second handoff.
+ogimage: https://www.codeylabs.com/assets/img/Blogs/quotex-sync-resource-requests.png
+canonical: https://www.codeylabs.com/blogworstpartwinningdeal.html
+keywords: Sync Resource Requests, QuoteX, Salesforce consulting scoping, resource staffing pipeline, services CPQ, consulting resource planning, Salesforce PSA alternative, CodeyLabs
+---
+
+<style id="cl-blog-post-styles">
+/* Self-contained styles for CodeyLabs blog posts (uses variables, header, footer and .cl-btn from base styles.css) */
+[hidden]{display:none!important}
+.cl-arrow{display:inline-block;margin-left:6px;transition:transform .2s}
+.cl-btn:hover .cl-arrow,a:hover>.cl-arrow{transform:translateX(4px)}
+.cl-section--tight{padding:56px 0}
+.cl-phero{padding:56px 0 52px;text-align:center;background:radial-gradient(800px 360px at 85% -25%,rgba(255,206,49,.38),transparent 60%),radial-gradient(640px 320px at 0% 0%,rgba(13,157,218,.16),transparent 60%),linear-gradient(180deg,#fff 0%,var(--cl-soft) 100%);border-bottom:1px solid var(--cl-line)}
+.cl-crumb{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--cl-muted);margin-bottom:22px}
+.cl-crumb a{color:var(--cl-blue-d)!important}
+.cl-crumb a:hover{text-decoration:underline!important}
+.cl-crumb span[aria-hidden]{opacity:.5}
+.cl-phero h1{font-size:clamp(28px,4.2vw,48px);line-height:1.12;letter-spacing:-.025em;font-weight:800;color:var(--cl-ink);margin:0 auto 22px;max-width:900px}
+.cl-phero__sub{font-size:clamp(17px,2vw,20px);color:var(--cl-muted);max-width:760px;margin:-6px auto 22px}
+.cl-meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px}
+.cl-tag{font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--cl-soft);color:var(--cl-text);border:1px solid var(--cl-line)}
+.cl-tag--quotex{background:var(--cl-yellow-l);color:#7a5a00;border-color:#FFE7A1}
+.cl-tag--drte{background:#F2E9FF;color:#5B21B6;border-color:#DBC8FF}
+.cl-tag--feedback{background:#E6F4FB;color:#0B5F87;border-color:#B9E0F2}
+.cl-tag--byob{background:#E8F7EE;color:#0B6B3A;border-color:#B9E6C9}
+.cl-tag--assurance{background:#FFF1E0;color:#A14A00;border-color:#FFD9B0}
+.cl-tag--industry{background:rgba(13,157,218,.1);color:var(--cl-blue-d);border-color:rgba(13,157,218,.25)}
+.cl-tag--auto{background:#EEF1FF;color:#3b4bd1;border-color:#D7DCFF}
+.cl-read{font-size:14px;color:var(--cl-muted);font-weight:500}
+
+.cl-cover{max-width:960px;margin:-1px auto 0;padding:0 24px}
+.cl-cover img{display:block;width:100%;height:auto;max-height:480px;object-fit:cover;border-radius:24px;box-shadow:var(--cl-shadow-lg);border:6px solid #fff;margin-top:40px}
+
+.cl-article{max-width:760px;margin:0 auto;font-size:18.5px;line-height:1.85;color:var(--cl-text)}
+.cl-article p{margin:0 0 24px}
+.cl-article > p:first-child{font-size:21px;line-height:1.7;color:var(--cl-ink);font-weight:500}
+.cl-article strong,.cl-article b{color:var(--cl-ink)}
+.cl-article a{color:var(--cl-blue-d);text-decoration:underline}
+.cl-article h2{font-size:clamp(24px,3vw,32px);line-height:1.25;letter-spacing:-.015em;font-weight:800;color:var(--cl-ink);margin:52px 0 18px;padding-top:6px}
+.cl-article ul{list-style:none;margin:0 0 26px;padding:0}
+.cl-article ul li{position:relative;padding-left:32px;margin-bottom:14px}
+.cl-article ul li::before{content:"";position:absolute;left:0;top:8px;width:18px;height:18px;border-radius:50%;background:var(--cl-yellow-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1220' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat}
+.cl-callout{margin:36px 0;padding:26px 30px;background:var(--cl-yellow-l);border-left:5px solid var(--cl-yellow);border-radius:0 18px 18px 0}
+.cl-callout p{margin:0;font-size:20px;line-height:1.6;font-weight:600;color:var(--cl-ink)}
+
+/* In-article QuoteX screenshot figures */
+.cl-figure{margin:34px 0 38px;background:#fff;border:1px solid var(--cl-line);border-radius:20px;padding:12px;box-shadow:var(--cl-shadow-md)}
+.cl-figure img{display:block;width:100%;height:auto;border-radius:12px}
+.cl-figure figcaption{margin-top:12px;padding:0 6px 4px;font-size:14.5px;line-height:1.5;color:var(--cl-muted);text-align:center}
+
+/* video frames: fixed 16:9 box, independent of any grid */
+.cl-vframe{position:relative!important;display:block!important;width:100%!important;height:0!important;padding:0 0 56.25% 0!important;margin:36px 0!important;border:0!important;border-radius:20px!important;overflow:hidden!important;background:#000!important;box-shadow:var(--cl-shadow-lg)!important}
+.cl-vframe iframe{position:absolute!important;top:0!important;left:0!important;width:100%!important;height:100%!important;border:0!important;display:block!important;visibility:visible!important;opacity:1!important}
+
+.cl-author{max-width:760px;margin:56px auto 0;display:flex;gap:20px;align-items:center;background:var(--cl-soft);border:1px solid var(--cl-line);border-radius:22px;padding:26px 30px}
+.cl-author__ic{flex:none;width:56px;height:56px;border-radius:50%;background:var(--cl-yellow);display:grid;place-items:center;color:var(--cl-ink)}
+.cl-author__ic svg{width:26px;height:26px}
+.cl-author p{margin:0;font-size:16px;line-height:1.6}
+.cl-author p:first-child{font-weight:800;color:var(--cl-ink);font-size:17px;margin-bottom:4px}
+.cl-author a{color:var(--cl-blue-d);font-weight:600;text-decoration:underline}
+.cl-share{max-width:760px;margin:22px auto 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cl-share span{font-weight:700;color:var(--cl-ink)}
+.cl-share a{font-size:14px;font-weight:600;color:var(--cl-text);background:#fff;border:1.5px solid var(--cl-line);border-radius:999px;padding:8px 16px;transition:border-color .2s,color .2s}
+.cl-share a:hover{border-color:var(--cl-ink);color:var(--cl-ink)}
+
+.cl-head--center{text-align:center}
+.cl-bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cl-bcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--cl-line);border-radius:22px;padding:26px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.cl-bcard:hover{transform:translateY(-5px);box-shadow:var(--cl-shadow-md)}
+.cl-bcard .cl-meta{justify-content:flex-start;margin-bottom:12px}
+.cl-bcard h3{font-size:19px;line-height:1.3;font-weight:800;letter-spacing:-.01em;margin:0 0 10px}
+.cl-bcard h3 a{color:var(--cl-ink)}
+.cl-bcard h3 a:hover{color:var(--cl-blue-d)}
+.cl-bcard p{flex:1;margin:0 0 16px;font-size:15.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cl-readmore{font-weight:700;color:var(--cl-blue-d)!important;align-self:flex-start}
+
+.cl-pcta{display:flex;align-items:center;justify-content:space-between;gap:32px;border-radius:32px;padding:46px 52px;background:linear-gradient(135deg,var(--cl-yellow),#FFE07A)}
+.cl-pcta h2{font-size:clamp(24px,3vw,34px);font-weight:800;color:var(--cl-ink);margin:0 0 6px;letter-spacing:-.015em}
+.cl-pcta p{margin:0;color:var(--cl-ink);max-width:560px}
+.cl-pcta__actions{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:960px){.cl-bgrid{grid-template-columns:1fr}.cl-pcta{flex-direction:column;align-items:flex-start;padding:34px 26px}}
+@media (max-width:600px){
+  .cl-article{font-size:17.5px}.cl-article > p:first-child{font-size:19px}
+  .cl-callout{padding:20px 20px}.cl-callout p{font-size:18px}
+  .cl-author{flex-direction:column;align-items:flex-start;padding:22px}
+  .cl-cover{padding:0 16px}.cl-cover img{border-width:4px;margin-top:28px}
+  .cl-figure{padding:8px;border-radius:16px}
+}
+@media (prefers-reduced-motion:reduce){.cl-bcard{transition:none}}
+.cl-reveal{opacity:1;transform:none}
+/* comparison table */
+.cl-table-wrap{overflow-x:auto;margin:30px 0 36px;border:1px solid var(--cl-line);border-radius:18px;background:#fff}
+.cl-table{width:100%;min-width:640px;border-collapse:collapse;font-size:15.5px;line-height:1.55}
+.cl-table th,.cl-table td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--cl-line)}
+.cl-table thead th{background:var(--cl-soft);color:var(--cl-ink);font-weight:800;font-size:15px}
+.cl-table tbody th{color:var(--cl-ink);font-weight:700;width:22%}
+.cl-table tbody tr:last-child th,.cl-table tbody tr:last-child td{border-bottom:0}
+.cl-table td:nth-child(2){background:rgba(255,206,49,.12)}
+.cl-note{font-size:15px!important;line-height:1.65!important;color:var(--cl-muted)!important;font-weight:400!important}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "The Worst Part of Winning a Deal Shouldn't Be Tuesday Morning",
+      "description": "Every consulting founder knows the Closed Won rush. Then the client emails, 'Excited to kick off Monday!' See how QuoteX Sync Resource Requests turns the scramble between scoping and staffing into a three-second handoff.",
+      "image": "https://www.codeylabs.com/assets/img/Blogs/quotex-sync-resource-requests.png",
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11",
+      "mainEntityOfPage": "https://www.codeylabs.com/blogworstpartwinningdeal.html",
+      "author": { "@type": "Person", "name": "Rahul Jain" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "CodeyLabs",
+        "url": "https://www.codeylabs.com",
+        "logo": { "@type": "ImageObject", "url": "https://www.codeylabs.com/assets/img/codeylabs_logo.svg" },
+        "sameAs": [
+          "https://www.linkedin.com/company/codeylabs",
+          "https://www.youtube.com/@CodeyLabs"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why do smart consulting firms get caught off guard after winning a deal?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The scoping and delivery teams are usually strong on their own--the breakdown happens in the handoff between them. Presales estimates live in a quote or architect's worksheet, while resource managers plan capacity somewhere else, often blind to pipeline until a contract is signed. By the time delivery gets the green light, the best people are booked, numbers have been re-keyed, and kickoffs slip." }
+        },
+        {
+          "@type": "Question",
+          "name": "What are Sync Resource Requests in QuoteX?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sync Resource Requests turn a scoped estimate in QuoteX into structured Resource Requests directly on the Salesforce Opportunity--with a single click. Delivery and resource managers can see roles, hours, and timelines at the proposal stage, so they can soft-book the right people before the deal closes." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a Professional Services Automation suite to get pipeline staffing visibility?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Traditional PSA suites take months to roll out and add software bloat. Sync Resource Requests in QuoteX gives you real pipeline staffing visibility from the same Opportunity that sales, presales, and delivery already work from--without adding a heavier system or a new spreadsheet." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<section class="cl-phero" aria-labelledby="pTitle">
+  <div class="cl-container">
+    <nav class="cl-crumb" aria-label="Breadcrumb"><a href="/blogs.html">Blogs</a><span aria-hidden="true">/</span><span>QuoteX</span></nav>
+    <h1 id="pTitle">The Worst Part of Winning a Deal Shouldn't Be Tuesday Morning</h1>
+    <p class="cl-phero__sub">Every consulting founder knows the Closed Won rush. Then the client emails, "Excited to kick off Monday!" Here's how QuoteX Sync Resource Requests turns the scramble between scoping and staffing into a three-second handoff.</p>
+
+    <div class="cl-meta"><span class="cl-tag cl-tag--quotex">QuoteX</span><span class="cl-tag cl-tag--industry">Consulting Operations</span><span class="cl-read">6 min read</span></div>
+  </div>
+</section>
+
+<!-- HERO COVER IMAGE PLACEHOLDER (1200x630 recommended) -->
+<div class="cl-cover">
+  <img src="/assets/img/Blogs/quotex-sync-resource-requests.png" alt="QuoteX Sync Resource Requests on a Salesforce Opportunity showing roles, hours, and timelines ready for staffing" />
+</div>
+
+<section class="cl-section" aria-label="Article">
+  <div class="cl-container">
+    <article class="cl-article">
+      <p>Every consulting founder knows the rush of a Closed Won Slack notification. Someone drops a celebration GIF. Sales takes a well-earned bow. Everyone feels great--until the next morning, when the client emails: "Excited to kick off Monday!"</p>
+      <p>That is when the scramble begins. Suddenly, your delivery lead is digging through email threads, pinging a Solution Architect between calls, and squinting at three versions of a scoping spreadsheet trying to answer one deceptively simple question: <strong>Who do we actually need on this project, and when do we need them?</strong></p>
+      <aside class="cl-callout"><p>Most firms don't need a heavier PSA system. They need sales and delivery to stop operating in two different worlds.</p></aside>
+
+      <!-- OPTIONAL: YOUTUBE DEMO EMBED (Uncomment and replace VIDEO_ID once uploaded)-->
+      <div class="cl-vframe">
+        <iframe src="https://www.youtube.com/embed/v2ln4k8FHN8" title="QuoteX Demo: Sync Resource Requests from Opportunity to Pipeline" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+
+      <h2>Why Smart Consulting Firms Still Get Caught Off Guard</h2>
+      <p>If you run a growing Salesforce practice, you probably don't have a scoping problem. Your architects know how to estimate. Your delivery team knows how to build. The breakdown happens in the quiet, messy handoff between the two.</p>
+      <p>During presales, your team works hard to map out roles, hours, and timelines. It usually lives inside a quote or an architect's worksheet. Meanwhile, your resource manager is planning capacity somewhere else--often blind to what is sitting in the pipeline until a contract is already signed.</p>
+      <p>By the time delivery gets the green light:</p>
+      <ul>
+        <li><strong>Your best people are already booked.</strong> Now you are shuffling schedules, pulling architects onto calls they shouldn't be on, or scrambling for last-minute contractors.</li>
+        <li><strong>Numbers get lost in translation.</strong> Someone manually re-types the quote into a staffing request. A role gets missed. Forty hours turns into fourteen. Nobody notices until sprint two.</li>
+        <li><strong>Kickoffs slip before day one.</strong> Instead of starting strong, your first week goes toward figuring out who is available.</li>
+      </ul>
+      <p>And the traditional fix? Buying a massive, expensive Professional Services Automation suite that takes six months to roll out and makes your team feel like they need a manual just to log a staffing request. Most firms don't need a heavier system. They just need sales and delivery to stop operating in two different worlds.</p>
+
+      <h2>One Click Between "We Might Win This" and "We're Ready to Staff"</h2>
+      <p>That is why we built <strong>Sync Resource Requests</strong> directly into QuoteX. Instead of waiting for a deal to close--or forcing someone to manually rebuild your quote for the delivery team--QuoteX lets you turn your scoped estimate into structured Resource Requests right from the Opportunity in Salesforce, with a single click.</p>
+
+      <!-- SCREENSHOT 1: Sync Resource Requests Button on Opportunity -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/quotex-sync-resource-requests-button.png" alt="QuoteX Sync Resource Requests button on a Salesforce Opportunity turning the scoped estimate into structured resource requests" loading="lazy" />
+        <figcaption>One click on the Opportunity turns the scoped estimate into structured Resource Requests--no rebuild, no re-keying.</figcaption>
+      </figure>
+
+      <p>Think about how differently a deal feels when that handoff takes three seconds:</p>
+      <ul>
+        <li><strong>Your delivery lead sees demand weeks earlier.</strong> When a deal reaches the proposal stage, sales or presales clicks one button. Suddenly, resource managers can see the exact roles, hours, and timelines coming down the pipe--while there is still time to soft-book your A-team.</li>
+        <li><strong>What was scoped is what gets staffed.</strong> Every resource request pulls straight from the estimate your Solution Architect built in QuoteX. No copy-pasting, no re-keying, and no awkward "Wait, why did sales promise a Data Architect?" conversations.</li>
+        <li><strong>Everyone looks at the same screen.</strong> Sales, presales, and delivery work off the exact same Opportunity in Salesforce. No exported spreadsheets floating around in Slack. No guessing which version is final.</li>
+        <li><strong>You stay fast and lean.</strong> You get real pipeline staffing visibility without burying your team in software bloat.</li>
+      </ul>
+
+      <!-- SCREENSHOT 2: Resource Requests Visible on the Opportunity -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/quotex-resource-requests-opportunity.png" alt="QuoteX resource requests visible on a Salesforce Opportunity showing roles, hours, and timelines for the delivery team" loading="lazy" />
+        <figcaption>Resource managers see the exact roles, hours, and timelines on the Opportunity--weeks before the deal closes.</figcaption>
+      </figure>
+
+      <h2>The Handoff, Side by Side</h2>
+      <div class="cl-table-wrap">
+        <table class="cl-table">
+          <thead>
+            <tr><th scope="col">Area</th><th scope="col">Without Sync Resource Requests</th><th scope="col">With QuoteX</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Demand visibility</th><td>After contract signature</td><td>At proposal stage</td></tr>
+            <tr><th scope="row">What gets staffed</th><td>Manual re-key from quote</td><td>Directly from the scoped estimate</td></tr>
+            <tr><th scope="row">Source of truth</th><td>Spreadsheets in Slack and email</td><td>The Opportunity in Salesforce</td></tr>
+            <tr><th scope="row">Best people available?</th><td>Often already booked</td><td>Soft-booked ahead of close</td></tr>
+            <tr><th scope="row">Kickoff speed</th><td>First week lost to scheduling</td><td>Team already aligned on day one</td></tr>
+            <tr><th scope="row">Tooling</th><td>Heavy PSA rollout or custom build</td><td>Native to QuoteX and Salesforce</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Imagine Monday Morning Without the Fire Drill</h2>
+      <p>Picture your next big fixed-fee win.</p>
+      <p>Two weeks before the contract was even signed, your delivery lead already saw the resource requests appear on the Opportunity. They penciled in your lead consultant, flagged a potential capacity crunch early, and adjusted timelines before anyone felt the squeeze.</p>
+      <p>So when that Closed Won message hits Slack, nobody panics. Your team already knows who is on the project, what they are building, and when they start.</p>
+
+      <!-- SCREENSHOT 3: Pipeline View of Resource Demand -->
+      <figure class="cl-figure">
+        <img src="/assets/img/Blogs/quotex-pipeline-resource-view.png" alt="QuoteX pipeline view showing resource demand across opportunities in Salesforce before close" loading="lazy" />
+        <figcaption>The pipeline view shows demand across Opportunities--so capacity crunch is spotted early, not on kickoff day.</figcaption>
+      </figure>
+
+      <h2>The Bottom Line</h2>
+      <p>If you are tired of losing hours--and margin--in the gap between a signed quote and a staffed project, the fix isn't a six-month PSA rollout. It's connecting the scoped estimate to the staffing request on the exact same Salesforce record your team already trusts.</p>
+      <p><strong>QuoteX Sync Resource Requests</strong> makes that handoff a button click. What was scoped is what gets staffed, from the proposal stage forward--no spreadsheets, no re-keying, no awkward conversations when the client asks about Monday.</p>
+    </article>
+    <aside class="cl-author">
+      <span class="cl-author__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+      <div><p>Written by the CodeyLabs Team</p><p>Discover how QuoteX connects scoping and staffing without adding a single spreadsheet. <a href="https://www.linkedin.com/company/codeylabs" target="_blank">Follow CodeyLabs</a> on LinkedIn, or reach out at <a href="mailto:info@codeylabs.com">info@codeylabs.com</a>.</p></div>
+    </aside>
+    <div class="cl-share"><span>Share:</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.codeylabs.com/blogworstpartwinningdeal.html" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:?subject=The%20Worst%20Part%20of%20Winning%20a%20Deal%20Shouldn%27t%20Be%20Tuesday%20Morning&amp;body=https://www.codeylabs.com/blogworstpartwinningdeal.html">Email</a></div>
+  </div>
+</section>
+
+<section class="cl-section cl-section--soft" aria-labelledby="moreT">
+  <div class="cl-container">
+    <div class="cl-head cl-head--center"><span class="cl-eyebrow">Keep reading</span><h2 class="cl-h2" id="moreT">More from the CodeyLabs blog</h2></div>
+    <div class="cl-bgrid">
+      <article class="cl-bcard"><div class="cl-meta"><span class="cl-tag cl-tag--quotex">QuoteX</span></div><h3><a href="/blogwbsresourceplanner.html">Why Boutique Consulting Firms Need WBS-Based Resource Planning</a></h3><p>You don't need to be an enterprise to need enterprise-quality estimation. Discover how QuoteX's WBS Resource Planner helps boutique firms break down work and protect margins.</p><a class="cl-readmore" href="/blogwbsresourceplanner.html">Read More<span class="cl-arrow" aria-hidden="true">&rarr;</span></a></article>
+      <article class="cl-bcard"><div class="cl-meta"><span class="cl-tag cl-tag--quotex">QuoteX</span></div><h3><a href="/blogspreadsheetquotemargin.html">Your Spreadsheet Quote Is Quietly Eating Your Margin</a></h3><p>A quote scoped in a spreadsheet, rebuilt in a timeline, and retyped into a SOW leaks margin between every step. See how QuoteX keeps estimate, rates, and margin inside Salesforce.</p><a class="cl-readmore" href="/blogspreadsheetquotemargin.html">Read More<span class="cl-arrow" aria-hidden="true">&rarr;</span></a></article>
+      <article class="cl-bcard"><div class="cl-meta"><span class="cl-tag cl-tag--quotex">QuoteX</span></div><h3><a href="/blogautomatedtimeline.html">Streamline Project Planning with Automated Timeline Creation</a></h3><p>Discover how QuoteX's automated timeline creation feature transforms project planning by saving time, increasing accuracy, and enhancing collaboration through intelligent scope-to-schedule conversion.</p><a class="cl-readmore" href="/blogautomatedtimeline.html">Read More<span class="cl-arrow" aria-hidden="true">&rarr;</span></a></article>
+    </div>
+  </div>
+</section>
+
+<section class="cl-section cl-section--tight" aria-labelledby="ctaT">
+  <div class="cl-container">
+    <div class="cl-pcta">
+      <div><h2 id="ctaT">Want to see how smooth your next handoff can be?</h2><p>Install QuoteX from the AppExchange and see how fast a scoped Opportunity turns into real resource requests--or book a 15-minute live walkthrough with our team. Prefer email? Reach us at <a href="mailto:info@codeylabs.com" style="color:var(--cl-ink);font-weight:700;text-decoration:underline">info@codeylabs.com</a>.</p></div>
+      <div class="cl-pcta__actions"><a class="cl-btn cl-btn--dark" href="https://appexchange.salesforce.com/appxListingDetail?listingId=39b27c64-de96-4797-85f5-63e3ee7c9b38" target="_blank" rel="noopener">Install from AppExchange</a><a class="cl-btn cl-btn--ghost" href="https://www.codeylabs.com/schedule.html">Book a 15-min Walkthrough</a></div>
+    </div>
+  </div>
+</section>
+<script>document.querySelectorAll('.cl-reveal').forEach(function(el){el.classList.add('is-in');});</script>
